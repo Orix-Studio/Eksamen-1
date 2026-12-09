@@ -4,7 +4,7 @@
 <h4>Alle dyreopphold</h4>
 <div class="list-grid">
     {% for s in stays %}
-        <div class="list-card">
+        <a href="{{ url_for('stays.stay_detail', stay_id=s.stay_id) }}" class="list-card">
             <div class="card-main">
                 <div class="card-i-container">
                     <img class="card-i" src="../static/assets/logo.svg" alt="">
@@ -53,7 +53,7 @@
                     <div class="card-value value-mt">{{ s.daily_rate }} kr</div>
                 </div>
             </div>
-        </div>
+        </a>
         {% else %}
             <div class="empty-list-container">Ingen dyreopphold er satt opp.</div>
     {% endfor %}

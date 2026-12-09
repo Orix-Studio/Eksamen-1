@@ -22,7 +22,7 @@ def create_app():
         return render_template("home.html")
 
     @app.errorhandler(404)
-    def not_found():
+    def not_found(err):
         return render_template("error.html", code=404, message="Denne siden eksisterer ikke."), 404
 
     @app.errorhandler(400)
@@ -32,7 +32,7 @@ def create_app():
     @app.errorhandler(mysql.connector.Error)
     def database_error(err):
         app.logger.error("Database error: %s", err.errno)
-        return render_template("error.html", code=500, message="Noe gikk galt med databasen. Vennligst, prøv igjen.")
+        return render_template("error.html", code=500, message="Noe gikk galt med databasen. Vennligst, prøv igjen."), 500
 
 
     return app

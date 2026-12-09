@@ -245,6 +245,42 @@ def get_all_stays():
 
 
 
+def get_stay(stay_id):
+    """Return specific stay with stay_id."""
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT s.stay_id,
+            s.check_in,
+            s.check_out,
+            p.name AS pet_name,
+            p.species,
+            p.breed,
+            o.name AS owner_name,
+            o.email,
+            o.phone,
+            r.room_number,
+            r.room_type,
+            r.daily_rate
+            FROM stays s
+            JOIN pets p ON s.pet_id = p.pet_id
+            JOIN owners o ON p.owner_id = o.owner_id
+            JOIN rooms r ON s.room_id = r.room_id
+            WHERE s.stay_id = %s
+            LIMIT 1
+        """, (stay_id,))
+        return cursor.fetchone()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
 def get_all_owners():
     """Return every registered owner with additional information."""
     conn = get_connection()

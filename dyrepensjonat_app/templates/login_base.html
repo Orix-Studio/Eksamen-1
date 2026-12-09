@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}{% endblock %} | Dyrepensjonat</title>
+    <link rel="icon" type="image/x-icon" href="../static/assets/logo.svg">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="splash-flex">
+    <div class="splash-split-content">
+        {% block content %}{% endblock %}
+    </div>
+    <div class="splash-split-img"></div>
+</div>
+</body>
+</html>

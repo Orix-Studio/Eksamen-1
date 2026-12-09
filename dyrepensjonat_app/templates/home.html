@@ -1,9 +1,9 @@
-{% extends "base.html" %}
+{% extends "login_base.html" %}
 {% block title %}Forside{% endblock %}
 {% block content %}
-<div class="home-container text-center">
-    <h1>Velkommen til dyrepensjonatet!</h1>
-    <p>Her kan du registrere dyreopphold, dyr- og eiere.</p>
-    <a class="button mt" href="{{ url_for('stays.stays_list') }}">Se alle opphold</a>
-</div>
+    <div class="splash-split-content-inner">
+        <h1>Velkommen til dyrepensjonatet!</h1>
+        <p>Her kan du registrere dyreopphold, dyr- og eiere.</p>
+        <a class="button mt" href="{{ url_for('stays.stays_list') }}">Se alle opphold</a>
+    </div>
 {% endblock %}
