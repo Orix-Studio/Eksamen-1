@@ -1,10 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="utf-8">
+    <title>{% block title %}{% endblock %} | Dyrepensjonat</title>
+    <link rel="icon" type="image/x-icon" href="../static/assets/logo.svg">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-$END$
+<nav class="nav">
+    <a class="nav-logo-container" href="{{ url_for('home') }}"><img class="nav-logo" src="../static/assets/logo.svg" alt=""></a>
+    <div class="nav-link-flex">
+        <a class="nav-link" href="{{ url_for('stays.stays_list') }}">Dyreopphold</a>
+        <a class="nav-link" href="{{ url_for('home') }}">Romoversikt</a>
+        <a class="nav-link" href="{{ url_for('home') }}">Dyr & Eiere</a>
+    </div>
+    <a class="button small" href="{{ url_for('home') }}">Nytt opphold</a>
+</nav>
+<main>
+    {# Messages from flash() appear here (Part 6) #}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ category }}">{{ message }}</p>
+    {% endfor %}
+
+    {# Each page puts its own content here #}
+    {% block content %}{% endblock %}
+</main>
+<footer>2026 Dyrepensjonat. Alle rettigheter reservert.</footer>
 </body>
 </html>

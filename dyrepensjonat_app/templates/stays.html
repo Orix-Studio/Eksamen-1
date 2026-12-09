@@ -1,10 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Alle opphold{% endblock %}
+{% block content %}
+<h4>Alle dyreopphold</h4>
+<div class="list-grid">
+    {% for s in stays %}
+        <div class="list-card">
+            <div class="card-main">
+                <div class="card-i-container">
+                    <img class="card-i" src="../static/assets/logo.svg" alt="">
+                </div>
+                <div class="main-info-flex">
+                    <div class="card-label">#{{ s.stay_id }}</div>
+                    <div class="card-value bigger value-mt-s">{{ s.pet_name }}</div>
+                    <div class="card-subvalue">{{ s.species }} / {{ s.breed }}</div>
+                </div>
+            </div>
+            <div class="card-secondary highlight">
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Innsjekk</div>
+                    <div class="card-value value-mt">{{ s.check_in }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Utsjekk</div>
+                    <div class="card-value value-mt">{{ s.check_out }}</div>
+                </div>
+            </div>
+            <div class="card-secondary down">
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Eier</div>
+                    <div class="card-value value-mt">{{ s.owner_name }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">E-post</div>
+                    <div class="card-value value-mt">{{ s.email }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Telefon</div>
+                    <div class="card-value value-mt">{{ s.phone }}</div>
+                </div>
+            </div>
+            <div class="card-row">
+                <div class="card-grow bg-p">
+                    <div class="card-subvalue lighter">Rom nr.</div>
+                    <div class="card-value value-mt">{{ s.room_number }}</div>
+                </div>
+                <div class="card-grow bg-p">
+                    <div class="card-subvalue lighter">Type</div>
+                    <div class="card-value value-mt">{{ s.room_type }}</div>
+                </div>
+                <div class="card-grow bg-p green">
+                    <div class="card-subvalue lighter">$</div>
+                    <div class="card-value value-mt">{{ s.daily_rate }} kr</div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <div class="empty-list-container">Ingen dyreopphold er satt opp.</div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}

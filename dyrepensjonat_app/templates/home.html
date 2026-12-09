@@ -1,10 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
-<body>
-$END$
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Forside{% endblock %}
+{% block content %}
+<div class="home-container text-center">
+    <h1>Velkommen til dyrepensjonatet!</h1>
+    <p>Her kan du registrere dyreopphold, dyr- og eiere.</p>
+    <a class="button mt" href="{{ url_for('stays.stays_list') }}">Se alle opphold</a>
+</div>
+{% endblock %}
