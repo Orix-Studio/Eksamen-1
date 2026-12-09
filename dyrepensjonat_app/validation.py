@@ -1,0 +1,38 @@
+from datetime import datetime
+
+def validate_stay(form):
+    data = {
+        "pet_id": form.get("pet_id", "").strip(),
+        "room_id": form.get("room_id", "").strip(),
+        "check_in": form.get("check_in", "").strip().lower(),
+        "check_out": form.get("check_out", "").strip().upper(),
+    }
+    errors = {}
+    if not data["pet_id"]:
+        errors["pet_id"] = "Velg et kjæledyr."
+    if not data["room_id"]:
+        errors["room_id"] = "Velg et rom."
+    if not data["check_in"]:
+        errors["check_in"] = "Velg innsjekksdato."
+    if data["check_in"]:
+        try:
+            datetime.strptime(data["check_in"], "%Y-%m-%d").date()
+        except ValueError:
+            errors["check_in"] = "Ugyldig innsjekksdato."
+    if not data["check_out"]:
+        errors["check_out"] = "Velg utsjekksdato."
+    if data["check_out"]:
+        try:
+            datetime.strptime(data["check_out"], "%Y-%m-%d").date()
+        except ValueError:
+            errors["check_out"] = "Ugyldig utsjekksdato."
+    if data["check_in"] and data["check_out"]:
+        try:
+            check_in_format = datetime.strptime(data["check_in"], "%Y-%m-%d").date()
+            check_out_format = datetime.strptime(data["check_out"], "%Y-%m-%d").date()
+            if check_in_format >= check_out_format:
+                errors["check_out"] = "Utsjekk må være etter innsjekksdato."
+        except ValueError:
+            errors["check_in"] = "Én eller flere datoer er ugyldige."
+
+    return data, errors

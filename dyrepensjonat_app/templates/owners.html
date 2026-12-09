@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Alle eiere{% endblock %}
+{% block content %}
+
+<h4>Alle eiere</h4>
+<div class="list-grid">
+    {% for o in owners %}
+        <a href="{{ url_for('owners.owner_detail', owner_id=o.owner_id) }}" class="list-card">
+            <div class="card-main">
+                <div class="card-i-container">
+                    <img class="card-i" src="../static/assets/owner-icon.svg" alt="">
+                </div>
+                <div class="main-info-flex">
+                    <div class="card-label">#{{ o.owner_id }}</div>
+                    <div class="card-value value-mt">{{ o.name }}</div>
+                </div>
+            </div>
+            <div class="card-secondary down">
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">E-post</div>
+                    <div class="card-value value-mt">{{ o.email }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Telefon</div>
+                    <div class="card-value value-mt">{{ o.phone }}</div>
+                </div>
+            </div>
+        </a>
+        {% else %}
+            <div class="empty-list-container">Ingen eiere er registrert.</div>
+    {% endfor %}
+</div>
+
+{% endblock %}

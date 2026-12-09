@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Alle dyr{% endblock %}
+{% block content %}
+
+<h4>Alle dyr</h4>
+<div class="list-grid">
+    {% for p in pets %}
+        <a href="{{ url_for('pets.pet_detail', pet_id=p.pet_id) }}" class="list-card">
+            <div class="card-main">
+                <div class="card-i-container">
+                    <img class="card-i" src="../static/assets/logo.svg" alt="">
+                </div>
+                <div class="main-info-flex">
+                    <div class="card-label">#{{ p.pet_id }}</div>
+                    <div class="card-value bigger value-mt-s">{{ p.pet_name }}</div>
+                    <div class="card-subvalue">{{ p.species }} / {{ p.breed }}</div>
+                </div>
+            </div>
+            <div class="card-secondary down highlight">
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Eier</div>
+                    <div class="card-value value-mt">{{ p.owner_name }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">E-post</div>
+                    <div class="card-value value-mt">{{ p.email }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Telefon</div>
+                    <div class="card-value value-mt">{{ p.phone }}</div>
+                </div>
+            </div>
+        </a>
+        {% else %}
+            <div class="empty-list-container">Ingen dyr er registrert.</div>
+    {% endfor %}
+</div>
+
+{% endblock %}

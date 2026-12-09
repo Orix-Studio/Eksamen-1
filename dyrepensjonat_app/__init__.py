@@ -3,7 +3,7 @@ import mysql.connector
 from dotenv import load_dotenv
 from flask import Flask, render_template
 
-from . import stays
+from . import stays, rooms, pets, owners
 
 load_dotenv()
 
@@ -16,6 +16,9 @@ def create_app():
 
     # Blueprints
     app.register_blueprint(stays.bp)
+    app.register_blueprint(rooms.bp)
+    app.register_blueprint(pets.bp)
+    app.register_blueprint(owners.bp)
 
     @app.route("/")
     def home():

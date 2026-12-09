@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Nytt opphold{% endblock %}
+{% block content %}
+
+<div class="form-wrapper">
+    <h4>Legg til nytt dyreopphold</h4>
+    <form class="form" method="post" action="{{ url_for('stays.add_new_stay') }}" novalidate>
+
+        <div class="form-field-wrapper">
+            <div class="form-field-container">
+                <label for="pet_id">Velg kjæledyr</label>
+                <select name="pet_id" id="pet_id">
+                    <option value="" selected disabled>Velg...</option>
+                    {% for p in pets %}
+                    <option value="{{ p.pet_id }}" {% if form.pet_id|string == p.pet_id|string %}selected{% endif %}>{{ p.pet_name }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors.pet_id %}<span class="form-error">{{ errors.pet_id }}</span>{% endif %}
+            </div>
+            <div class="form-field-container">
+                <label for="room_id">Velg rom</label>
+                <select name="room_id" id="room_id">
+                    <option value="" selected disabled>Velg...</option>
+                    {% for r in rooms %}
+                    <option value="{{ r.room_id }}" {% if form.room_id|string == r.room_id|string %}selected{% endif %}>{{ r.room_number }}</option>
+                    {% endfor %}
+                </select>
+                {% if errors.room_id %}<span class="form-error">{{ errors.room_id }}</span>{% endif %}
+            </div>
+        </div>
+
+        <div class="form-field-wrapper">
+            <div class="form-field-container">
+                <label for="check_in">Innsjekk</label>
+                <input id="check_in" name="check_in" type="text" placeholder="YYYY-MM-DD" value="{{ form.check_in or '' }}">
+                {% if errors.check_in %}<span class="form-error">{{ errors.check_in }}</span>{% endif %}
+            </div>
+            <div class="form-field-container">
+                <label for="check_out">Utsjekk</label>
+                <input id="check_out" name="check_out" type="text" placeholder="YYYY-MM-DD" value="{{ form.check_out or '' }}">
+                {% if errors.check_out %}<span class="form-error">{{ errors.check_out }}</span>{% endif %}
+            </div>
+        </div>
+
+        <button class="button">Legg til opphold</button>
+
+    </form>
+</div>
+
+
+{% endblock%}

@@ -73,6 +73,10 @@ p {
 a {
     cursor: pointer;
 }
+button {
+    background: transparent;
+    border: none;
+}
 .text-center {
     text-align: center;
 }
@@ -125,6 +129,7 @@ a {
     cursor: pointer;
     text-decoration: none;
     transition: .2s ease;
+    text-align: center;
 }
 .button:hover {
     background: var(--cta);
@@ -150,6 +155,8 @@ a {
     color: #ffffff;
     background: #55252f;
     padding: 8px 12px;
+    animation: 2s ease;
+    animation-delay: 5s;
 }
 .flash.success {
     color: #E8F5E9FF;
@@ -158,6 +165,14 @@ a {
 .flash.error {
     color: #f5e8e8;
     background: #570000;
+}
+@keyframes flash_slide_down {
+    from {
+        transform: translateY(0%);
+    }
+    to {
+        transform: translateY(100%);
+    }
 }
 
 
@@ -303,4 +318,66 @@ a {
     grid-column: 1/4;
     background: var(--highlight-background);
     text-align: center;
+}
+
+
+
+/* Form Style */
+.form-wrapper {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+}
+.form {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 48px;
+}
+.form label {
+    font-size: 18px;
+    font-weight: 500;
+}
+.form input, .form select {
+    font-size: 19px;
+    font-weight: 450;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: #fff;
+    border: 1px solid var(--main-accent);
+    border-radius: 12px;
+    color: var(--main-text);
+    padding: 9px 14px;
+    margin-top: 4px;
+}
+.form input::placeholder {
+    color: #777;
+}
+.form select {
+    cursor: pointer;
+}
+.form button {
+    font-size: 19px;
+}
+.form-field-wrapper {
+    display: flex;
+    align-items: start;
+    gap: 32px;
+}
+.form-field-container {
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.form-error {
+    font-size: 16px;
+    color: var(--cta);
+    margin-top: 2px;
 }

@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, abort
+from flask import Blueprint, render_template, abort, flash, request, url_for, redirect
 import dyrepensjonat_repo as repo
+from.validation import validate_stay
 
 bp = Blueprint("stays", __name__)
 
@@ -16,3 +17,33 @@ def stay_detail(stay_id):
     if stay is None:
         abort(404)
     return render_template("stay.html", stay=stay)
+
+
+@bp.route("/opphold/ny", methods=["GET", "POST"])
+def add_new_stay():
+    pets = repo.get_all_pets()
+    rooms = repo.get_all_rooms()
+
+    if not pets:
+        flash("Du må registrere minst ett dyr før du kan lage et opphold.", "error")
+        return render_template("pets.html", pets=pets)
+    elif not rooms:
+        flash("Du må registrere minst ett rom før du kan lage et opphold.", "error")
+        return render_template("rooms.html", rooms=rooms)
+    else:
+        form, errors = {}, {}
+        if request.method == "POST":
+            form, errors = validate_stay(request.form)
+            if not errors:
+                try:
+                    new_id = repo.add_new_stay(form["pet_id"], form["room_id"], form["check_in"], form["check_out"])  # 2. save
+                except repo.PetUnavailable:
+                    errors["pet_id"] = "Dyret er allerede booket mellom disse datoene."
+                except repo.RoomUnavailable:
+                    errors["room_id"] = "Rommet er booket mellom disse datoene."
+                except repo.InvalidDate:
+                    errors["check_in"] = "Én eller begge datoer er ugyldige."
+                else:
+                    flash(f"Dyreopphold #{new_id} er opprettet.", "success")
+                    return redirect(url_for("stays.stay_detail", stay_id=new_id))
+        return render_template("stay_form.html", form=form, errors=errors, pets=pets, rooms=rooms)

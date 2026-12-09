@@ -235,6 +235,7 @@ def get_all_stays():
             JOIN pets p ON s.pet_id = p.pet_id
             JOIN owners o ON p.owner_id = o.owner_id
             JOIN rooms r ON s.room_id = r.room_id
+            ORDER BY s.stay_id ASC
         """)
         return cursor.fetchall()
 
@@ -291,8 +292,31 @@ def get_all_owners():
         cursor.execute("""
             SELECT owner_id, name, phone, email
             FROM owners
+            ORDER BY owner_id ASC
         """)
         return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def get_owner(owner_id):
+    """Return every registered owner with additional information."""
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT owner_id, name, phone, email
+            FROM owners
+            WHERE owner_id = %s
+            LIMIT 1
+        """, (owner_id,))
+        return cursor.fetchone()
 
     finally:
         if cursor is not None:
@@ -309,11 +333,35 @@ def get_all_pets():
     try:
         cursor = conn.cursor(dictionary=True)
         cursor.execute("""
-            SELECT p.pet_id, p.name, p.species, p.breed, o.owner_id, o.name, o.phone, o.email
+            SELECT p.pet_id, p.name AS pet_name, p.species, p.breed, o.owner_id, o.name AS owner_name, o.phone, o.email
             FROM pets p
             JOIN owners o ON p.owner_id = o.owner_id
+            ORDER BY pet_id ASC
         """)
         return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def get_pet(pet_id):
+    """Return every registered pet with additional information."""
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT p.pet_id, p.name AS pet_name, p.species, p.breed, o.owner_id, o.name AS owner_name, o.phone, o.email
+            FROM pets p
+            JOIN owners o ON p.owner_id = o.owner_id
+            WHERE p.pet_id = %s
+            LIMIT 1
+        """, (pet_id,))
+        return cursor.fetchone()
 
     finally:
         if cursor is not None:
@@ -332,8 +380,31 @@ def get_all_rooms():
         cursor.execute("""
             SELECT room_id, room_number, room_type, daily_rate
             FROM rooms
+            ORDER BY room_id ASC
         """)
         return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def get_room(room_id):
+    """Return every registered room with additional information."""
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT room_id, room_number, room_type, daily_rate
+            FROM rooms
+            WHERE room_id = %s
+            LIMIT 1
+        """, (room_id,))
+        return cursor.fetchone()
 
     finally:
         if cursor is not None:

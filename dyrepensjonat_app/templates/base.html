@@ -14,10 +14,10 @@
     <a class="nav-logo-container" href="{{ url_for('home') }}"><img class="nav-logo" src="../static/assets/logo.svg" alt=""></a>
     <div class="nav-link-flex">
         <a class="nav-link" href="{{ url_for('stays.stays_list') }}">Dyreopphold</a>
-        <a class="nav-link" href="{{ url_for('home') }}">Romoversikt</a>
-        <a class="nav-link" href="{{ url_for('home') }}">Dyr & Eiere</a>
+        <a class="nav-link" href="{{ url_for('rooms.rooms_list') }}">Romoversikt</a>
+        <div><a class="nav-link" href="{{ url_for('owners.owners_list') }}">Alle eiere</a> / <a class="nav-link" href="{{ url_for('pets.pets_list') }}">Alle dyr</a></div>
     </div>
-    <a class="button small" href="{{ url_for('home') }}">Nytt opphold</a>
+    <a class="button small" href="{{ url_for('stays.add_new_stay') }}">Nytt opphold</a>
 </nav>
 <main>
     {# Messages from flash() appear here (Part 6) #}
