@@ -64,3 +64,14 @@ def add_new_stay():
                     flash(f"Dyreopphold #{new_id} er opprettet.", "success")
                     return redirect(url_for("stays.stay_detail", stay_id=new_id))
         return render_template("stay_form.html", form=form, errors=errors, pets=pets, rooms=rooms)
+
+
+@bp.route("/opphold/<int:stay_id>/slett", methods=["POST"])
+def delete_stay(stay_id):
+    try:
+        repo.delete_stay(stay_id)
+    except repo.NotFound:
+        abort(404)
+
+    flash(f"Opphold #{stay_id} er slettet.", "success")
+    return redirect(url_for("stays.stays_list"))

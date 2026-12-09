@@ -424,6 +424,12 @@ button {
     align-items: stretch;
     gap: 18px;
 }
+.change-button-flex {
+    margin-bottom: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
 .change-button {
     font-size: 15px;
     font-weight: 450;
@@ -440,6 +446,10 @@ button {
     color: var(--highlight-text);
     background: #ffd1a6;
 }
+.change-button.red {
+    color: #630000;
+    background: #ffcece;
+}
 .change-button.white {
     background: #fff;
 }
@@ -448,6 +458,9 @@ button {
 }
 .change-button.top {
     margin-bottom: auto;
+}
+.change-button.center {
+    margin: 0 auto;
 }
 .change-icon {
     width: 17px;

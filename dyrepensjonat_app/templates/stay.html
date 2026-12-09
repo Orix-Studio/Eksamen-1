@@ -38,16 +38,31 @@
                 </form>
                 {% if errors.pet_id %}<span id="pet-form-error-{{ stay.stay_id }}" class="form-error" {% if errors %}{% else %}hidden{% endif %}>{{ errors.pet_id }}</span>{% endif %}
             </div>
-            <button class="change-button top" type="button" id="pet-edit-button-{{ stay.stay_id }}" {% if errors %}hidden{% endif %} onclick="togglePetForm('{{ stay.stay_id }}')">
-                <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
-                     height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19.9999 17L3.99994 17"></path>
-                    <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
-                    <path d="M4.99994 7L19.9999 7"></path>
-                    <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
-                </svg>
-            </button>
+            <div class="change-button-flex" id="pet-edit-button-flex-{{ stay.stay_id }}">
+                <form method="POST" action="{{ url_for('stays.delete_stay', stay_id=stay.stay_id) }}" onsubmit="return confirm('Er du sikker på at du vil slette dette oppholdet?')">
+                    <button class="change-button red top" role="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor"
+                             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M18.8516 16.3743L19.5 6H4.5L5.14839 16.3743C5.315 19.0401 5.39831 20.373 6.26426 21.1865C7.13021 22 8.46571 22 11.1367 22H12.8633C15.5343 22 16.8698 22 17.7357 21.1865C18.6017 20.373 18.685 19.0401 18.8516 16.3743Z"></path>
+                            <path d="M15.5 6H21M15.5 6L15.3721 4.97683C15.1595 3.2762 13.7139 2 12 2C10.2861 2 8.84047 3.2762 8.6279 4.97683L8.5 6M15.5 6H8.5M3 6H8.5"></path>
+                            <path d="M9.5 11V17M14.5 11V17"></path>
+                        </svg>
+                        Slett opphold
+                    </button>
+                </form>
+                <button class="change-button top" type="button" {% if errors %}hidden{% endif %} onclick="togglePetForm('{{ stay.stay_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                         height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19.9999 17L3.99994 17"></path>
+                        <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
+                        <path d="M4.99994 7L19.9999 7"></path>
+                        <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
         <div class="card-secondary highlight">
             <div class="card-grow">
@@ -120,7 +135,7 @@
         const elements = [
             document.getElementById(`pet-name-${stayId}`),
             document.getElementById(`pet-species-${stayId}`),
-            document.getElementById(`pet-edit-button-${stayId}`),
+            document.getElementById(`pet-edit-button-flex-${stayId}`),
             document.getElementById(`pet-form-${stayId}`),
             document.getElementById(`pet-form-error-${stayId}`)
         ];
