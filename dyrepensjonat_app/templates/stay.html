@@ -38,7 +38,7 @@
                 </form>
                 {% if errors.pet_id %}<span id="pet-form-error-{{ stay.stay_id }}" class="form-error" {% if errors %}{% else %}hidden{% endif %}>{{ errors.pet_id }}</span>{% endif %}
             </div>
-            <div class="change-button-flex" id="pet-edit-button-flex-{{ stay.stay_id }}">
+            <div class="change-button-flex" id="pet-edit-button-flex-{{ stay.stay_id }}" {% if errors %}hidden{% endif %}>
                 <form method="POST" action="{{ url_for('stays.delete_stay', stay_id=stay.stay_id) }}" onsubmit="return confirm('Er du sikker på at du vil slette dette oppholdet?')">
                     <button class="change-button red top" role="submit">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
@@ -52,7 +52,7 @@
                         Slett opphold
                     </button>
                 </form>
-                <button class="change-button top" type="button" {% if errors %}hidden{% endif %} onclick="togglePetForm('{{ stay.stay_id }}')">
+                <button class="change-button top" type="button" onclick="togglePetForm('{{ stay.stay_id }}')">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                          height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -64,14 +64,18 @@
                 </button>
             </div>
         </div>
+
+
         <div class="card-secondary highlight">
-            <div class="card-grow">
-                <div class="card-subvalue lighter">Innsjekk</div>
-                <div class="card-value value-mt">{{ stay.check_in }}</div>
-            </div>
-            <div class="card-grow">
-                <div class="card-subvalue lighter">Utsjekk</div>
-                <div class="card-value value-mt">{{ stay.check_out }}</div>
+            <div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Innsjekk</div>
+                    <div class="card-value value-mt">{{ stay.check_in }}</div>
+                </div>
+                <div class="card-grow">
+                    <div class="card-subvalue lighter">Utsjekk</div>
+                    <div class="card-value value-mt">{{ stay.check_out }}</div>
+                </div>
             </div>
             <button class="change-button bottom orange">
                 <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
@@ -84,6 +88,8 @@
                 </svg>
             </button>
         </div>
+
+
         <div class="card-secondary down">
             <div class="card-grow">
                 <div class="card-subvalue lighter">Eier</div>
@@ -98,6 +104,8 @@
                 <div class="card-value value-mt">{{ stay.phone }}</div>
             </div>
         </div>
+
+
         <div class="card-row">
             <div class="card-grow bg-p">
                 <div class="card-subvalue lighter">Rom nr.</div>
