@@ -1,6 +1,134 @@
 {% extends "base.html" %}
 {% block title%}Opphold #{{ stay.stay_id }}{% endblock%}
-
 {% block content %}
-    <h1>{{ stay.stay_id }}</h1>
+
+<div class="stay-wrapper">
+    <div class="stay-container">
+        <div class="card-main">
+            <div class="card-i-container">
+                <img class="card-i" src="../static/assets/logo.svg" alt="">
+            </div>
+            <div class="main-info-flex flex-grow">
+                <div class="card-label">#{{ stay.stay_id }}</div>
+                <div id="pet-name-{{ stay.stay_id }}" class="card-value bigger value-mt-s" {% if errors %}hidden{% endif %}>{{ stay.pet_name }}</div>
+                <div id="pet-species-{{ stay.stay_id }}" class="card-subvalue" {% if errors %}hidden{% endif %}>{{ stay.species }} / {{ stay.breed }}
+                </div>
+                <form id="pet-form-{{ stay.stay_id }}" class="inline-form" method="POST" action="{{ url_for('stays.stay_detail', stay_id=stay.stay_id) }}" novalidate {% if errors %}{% else %}hidden{% endif %}>
+                    <select class="inline-select" name="pet_id" id="pet_id">
+                        {% for p in pets %}
+                        <option value="{{ p.pet_id }}" {% if (form.get('pet_id', stay.pet_id)|string) == (p.pet_id|string) %}selected{% endif %}>
+                            {{ p.pet_name }} / {{ p.species }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button class="change-button" type="button" onclick="togglePetForm('{{ stay.stay_id }}')">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                        </svg>
+                    </button>
+                </form>
+                {% if errors.pet_id %}<span id="pet-form-error-{{ stay.stay_id }}" class="form-error" {% if errors %}{% else %}hidden{% endif %}>{{ errors.pet_id }}</span>{% endif %}
+            </div>
+            <button class="change-button top" type="button" id="pet-edit-button-{{ stay.stay_id }}" {% if errors %}hidden{% endif %} onclick="togglePetForm('{{ stay.stay_id }}')">
+                <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                     height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19.9999 17L3.99994 17"></path>
+                    <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
+                    <path d="M4.99994 7L19.9999 7"></path>
+                    <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="card-secondary highlight">
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Innsjekk</div>
+                <div class="card-value value-mt">{{ stay.check_in }}</div>
+            </div>
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Utsjekk</div>
+                <div class="card-value value-mt">{{ stay.check_out }}</div>
+            </div>
+            <button class="change-button bottom orange">
+                <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                     height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19.9999 17L3.99994 17"></path>
+                    <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
+                    <path d="M4.99994 7L19.9999 7"></path>
+                    <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="card-secondary down">
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Eier</div>
+                <div class="card-value value-mt">{{ stay.owner_name }}</div>
+            </div>
+            <div class="card-grow">
+                <div class="card-subvalue lighter">E-post</div>
+                <div class="card-value value-mt">{{ stay.email }}</div>
+            </div>
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Telefon</div>
+                <div class="card-value value-mt">{{ stay.phone }}</div>
+            </div>
+        </div>
+        <div class="card-row">
+            <div class="card-grow bg-p">
+                <div class="card-subvalue lighter">Rom nr.</div>
+                <div class="card-value value-mt">
+                    {{ stay.room_number }}
+                    <button class="change-button white">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19.9999 17L3.99994 17"></path>
+                            <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
+                            <path d="M4.99994 7L19.9999 7"></path>
+                            <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="card-grow bg-p">
+                <div class="card-subvalue lighter">Type</div>
+                <div class="card-value value-mt">{{ stay.room_type }}</div>
+            </div>
+            <div class="card-grow bg-p green">
+                <div class="card-subvalue lighter">$</div>
+                <div class="card-value value-mt">{{ stay.daily_rate }} kr</div>
+            </div>
+        </div>
+    </div>
+    <a class="go-back-link" href="{{ url_for('stays.stays_list') }}">< Gå tilbake</a>
+</div>
+
+
+<script>
+
+    function togglePetForm(stayId) {
+        const elements = [
+            document.getElementById(`pet-name-${stayId}`),
+            document.getElementById(`pet-species-${stayId}`),
+            document.getElementById(`pet-edit-button-${stayId}`),
+            document.getElementById(`pet-form-${stayId}`),
+            document.getElementById(`pet-form-error-${stayId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
 {% endblock%}

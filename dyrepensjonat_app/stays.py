@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, abort, flash, request, url_for, redirect
 import dyrepensjonat_repo as repo
-from.validation import validate_stay
+from.validation import validate_stay, validate_pet_change
 
 bp = Blueprint("stays", __name__)
 
@@ -11,12 +11,29 @@ def stays_list():
     return render_template("stays.html", stays=stays)
 
 
-@bp.route("/opphold/<int:stay_id>")
+@bp.route("/opphold/<int:stay_id>", methods=["GET", "POST"])
 def stay_detail(stay_id):
     stay = repo.get_stay(stay_id)
+    pets = repo.get_all_pets()
     if stay is None:
         abort(404)
-    return render_template("stay.html", stay=stay)
+
+    form, errors = {}, {}
+
+    if request.method == "POST":
+        form, errors = validate_pet_change(request.form)
+        if not errors:
+            try:
+                repo.edit_stay_pet(stay_id, form["pet_id"], stay["check_in"].isoformat(), stay["check_out"].isoformat())
+            except repo.PetUnavailable:
+                errors["pet_id"] = "Dyret er allerede booket mellom disse datoene."
+            except repo.InvalidDate as err:
+                errors["pet_id"] = str(err)
+            else:
+                flash("Kjæledyret er endret.", "success")
+                return redirect(url_for("stays.stay_detail", stay_id=stay_id))
+
+    return render_template("stay.html", stay=stay, pets=pets, form=form, errors=errors)
 
 
 @bp.route("/opphold/ny", methods=["GET", "POST"])

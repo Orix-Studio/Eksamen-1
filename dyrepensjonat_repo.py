@@ -29,8 +29,8 @@ class RoomUnavailable(Exception):
 def validate_dates(check_in, check_out):
     """Validate check-in and check-out dates."""
     try:
-        start = datetime.strptime(check_in, "%Y-%m-%d")
-        end = datetime.strptime(check_out, "%Y-%m-%d")
+        start = datetime.strptime(check_in, "%Y-%m-%d").date()
+        end = datetime.strptime(check_out, "%Y-%m-%d").date()
     except ValueError:
         raise InvalidDate("Dates entered are not valid.")
 
@@ -257,6 +257,7 @@ def get_stay(stay_id):
             SELECT s.stay_id,
             s.check_in,
             s.check_out,
+            s.pet_id,
             p.name AS pet_name,
             p.species,
             p.breed,
@@ -587,8 +588,6 @@ def edit_stay_pet(stay_id, pet_id, check_in, check_out):
             WHERE stay_id = %s
         """, (pet_id, stay_id))
 
-        if cursor.rowcount == 0:
-            raise NotFound(f"Stay #{stay_id} was not found in the database.")
         conn.commit()
 
     except mysql.connector.Error as err:
@@ -630,8 +629,6 @@ def edit_stay_room(stay_id, room_id, check_in, check_out):
                 WHERE stay_id = %s
             """, (room_id, stay_id))
 
-        if cursor.rowcount == 0:
-            raise NotFound(f"Stay #{stay_id} was not found in the database.")
         conn.commit()
 
     except mysql.connector.Error as err:
@@ -676,8 +673,6 @@ def edit_stay_dates(stay_id, pet_id, room_id, check_in, check_out):
                 WHERE stay_id = %s
             """, (check_in, check_out, stay_id))
 
-        if cursor.rowcount == 0:
-            raise NotFound(f"Stay #{stay_id} was not found in the database.")
         conn.commit()
 
     except mysql.connector.Error:

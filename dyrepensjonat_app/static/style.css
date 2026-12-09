@@ -76,9 +76,13 @@ a {
 button {
     background: transparent;
     border: none;
+    cursor: pointer;
 }
 .text-center {
     text-align: center;
+}
+[hidden] {
+    display: none !important;
 }
 
 .nav {
@@ -141,6 +145,19 @@ button {
 .button.mt {
     margin-top: 28px;
 }
+.go-back-link {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--main-text);
+    text-decoration: none;
+    transition: .2s ease;
+}
+.go-back-link:hover {
+    color: var(--cta);
+}
+.flex-grow {
+    flex: 1 0 0;
+}
 
 
 /* Flash Style */
@@ -155,7 +172,7 @@ button {
     color: #ffffff;
     background: #55252f;
     padding: 8px 12px;
-    animation: 2s ease;
+    animation: .5s ease-out normal forwards flash_slide_down;
     animation-delay: 5s;
 }
 .flash.success {
@@ -256,6 +273,9 @@ button {
 .card-value {
     font-size: 17px;
     font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 .card-value.bigger {
     font-size: 18px;
@@ -381,3 +401,78 @@ button {
     color: var(--cta);
     margin-top: 2px;
 }
+
+
+
+/* Stay Page */
+.stay-wrapper {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+.stay-container {
+    width: 100%;
+    background: #fff;
+    border-radius: 48px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+}
+.change-button {
+    font-size: 15px;
+    font-weight: 450;
+    color: #1f1f1f;
+    background: #f1f1f1;
+    padding: 6px 7px;
+    border-radius: 8px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.change-button.orange {
+    color: var(--highlight-text);
+    background: #ffd1a6;
+}
+.change-button.white {
+    background: #fff;
+}
+.change-button.bottom {
+    margin-top: auto;
+}
+.change-button.top {
+    margin-bottom: auto;
+}
+.change-icon {
+    width: 17px;
+    height: 17px;
+    overflow: hidden;
+}
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+.inline-select {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 500;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 12px;
+    color: var(--main-text);
+    padding: 6px 10px;
+    cursor: pointer;
+}
+

@@ -36,3 +36,17 @@ def validate_stay(form):
             errors["check_in"] = "Én eller flere datoer er ugyldige."
 
     return data, errors
+
+
+
+def validate_pet_change(form):
+    data = {
+        "pet_id": form.get("pet_id", "").strip(),
+    }
+    errors = {}
+    if not data["pet_id"]:
+        errors["pet_id"] = "Velg et kjæledyr."
+    elif not data["pet_id"].isdigit():
+        errors["pet_id"] = "Ugyldig kjæledyr-ID."
+
+    return data, errors
