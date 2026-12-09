@@ -28,7 +28,7 @@
                             <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
                         </svg>
                     </button>
-                    <button class="change-button">
+                    <button class="change-button" type="submit">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -66,18 +66,39 @@
         </div>
 
 
-        <div class="card-secondary highlight">
-            <div>
-                <div class="card-grow">
-                    <div class="card-subvalue lighter">Innsjekk</div>
-                    <div class="card-value value-mt">{{ stay.check_in }}</div>
-                </div>
-                <div class="card-grow">
-                    <div class="card-subvalue lighter">Utsjekk</div>
-                    <div class="card-value value-mt">{{ stay.check_out }}</div>
+        <form class="card-secondary highlight" method="POST"
+              action="{{ url_for('stays.edit_stay_dates', stay_id=stay.stay_id) }}">
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Innsjekk</div>
+                <div id="date-check-in-{{ stay.stay_id }}" class="card-value value-mt" {% if toggle_dates_form %}hidden{% endif %}>{{ stay.check_in }}</div>
+                <div id="date-check-in-input-{{ stay.stay_id }}" {% if not toggle_dates_form %}hidden{% endif %}>
+                    <input class="inline-input orange" placeholder="YYYY-MM-DD" type="text" name="check_in" id="check_in" value="{{ stay.check_in }}">
                 </div>
             </div>
-            <button class="change-button bottom orange">
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Utsjekk</div>
+                <div id="date-check-out-{{ stay.stay_id }}" class="card-value value-mt" {% if toggle_dates_form %}hidden{% endif %}>{{ stay.check_out }}</div>
+                <div id="date-check-out-input-{{ stay.stay_id }}" {% if not toggle_dates_form %}hidden{% endif %}>
+                    <input class="inline-input orange" placeholder="YYYY-MM-DD" type="text" name="check_out" id="check_out" value="{{ stay.check_out }}">
+                </div>
+            </div>
+            <div id="date-control-buttons-{{ stay.stay_id }}" class="change-button-flex bottom" {% if not toggle_dates_form %}hidden{% endif %}>
+                <button class="change-button orange" type="button" onclick="toggleDatesForm('{{ stay.stay_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                         height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                    </svg>
+                </button>
+                <button class="change-button orange" type="submit">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                         height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                    </svg>
+                </button>
+            </div>
+            <button id="date-edit-button-{{ stay.stay_id }}" class="change-button bottom orange" type="button" onclick="toggleDatesForm('{{ stay.stay_id }}')" {% if toggle_dates_form %}hidden{% endif %}>
                 <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                      height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                      stroke-linecap="round" stroke-linejoin="round">
@@ -87,7 +108,8 @@
                     <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
                 </svg>
             </button>
-        </div>
+        </form>
+
 
 
         <div class="card-secondary down">
@@ -146,6 +168,21 @@
             document.getElementById(`pet-edit-button-flex-${stayId}`),
             document.getElementById(`pet-form-${stayId}`),
             document.getElementById(`pet-form-error-${stayId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+    function toggleDatesForm(stayId) {
+        const elements = [
+            document.getElementById(`date-check-in-${stayId}`),
+            document.getElementById(`date-check-in-input-${stayId}`),
+            document.getElementById(`date-check-out-${stayId}`),
+            document.getElementById(`date-check-out-input-${stayId}`),
+            document.getElementById(`date-control-buttons-${stayId}`,),
+            document.getElementById(`date-edit-button-${stayId}`)
         ];
 
         elements.forEach(element => {

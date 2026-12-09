@@ -63,7 +63,35 @@ def add_new_stay():
                 else:
                     flash(f"Dyreopphold #{new_id} er opprettet.", "success")
                     return redirect(url_for("stays.stay_detail", stay_id=new_id))
-        return render_template("stay_form.html", form=form, errors=errors, pets=pets, rooms=rooms)
+        return render_template("stay_form.html", form=form, errors=errors, pets=pets, rooms=rooms, toggle_pet_form=None)
+
+
+@bp.route("/opphold/<int:stay_id>/datoer", methods=["POST"])
+def edit_stay_dates(stay_id):
+    stay = repo.get_stay(stay_id)
+    if stay is None:
+        abort(404)
+
+    check_in = request.form.get("check_in")
+    check_out = request.form.get("check_out")
+
+    try:
+        repo.edit_stay_dates(
+            stay_id,
+            stay["pet_id"],
+            stay["room_id"],
+            check_in,
+            check_out
+        )
+    except repo.InvalidDate:
+        flash("Ugyldig dato. Utsjekk må være etter innsjekk.", "error")
+    except repo.PetUnavailable:
+        flash("Dyret er allerede booket i denne perioden.", "error")
+    except repo.RoomUnavailable:
+        flash("Rommet er allerede opptatt i denne perioden.", "error")
+    else:
+        flash("Datoene er oppdatert.", "success")
+    return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_dates_form=None))
 
 
 @bp.route("/opphold/<int:stay_id>/slett", methods=["POST"])

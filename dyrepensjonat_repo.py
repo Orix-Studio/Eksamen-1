@@ -257,6 +257,7 @@ def get_stay(stay_id):
             SELECT s.stay_id,
             s.check_in,
             s.check_out,
+            s.room_id,
             s.pet_id,
             p.name AS pet_name,
             p.species,

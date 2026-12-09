@@ -430,6 +430,10 @@ button {
     align-items: center;
     gap: 6px;
 }
+.change-button-flex.bottom {
+    margin-bottom: 0;
+    margin-top: auto;
+}
 .change-button {
     font-size: 15px;
     font-weight: 450;
@@ -473,7 +477,7 @@ button {
     gap: 4px;
     margin-top: 2px;
 }
-.inline-select {
+.inline-select, .inline-input {
     width: 100%;
     max-width: 100%;
     font-size: 16px;
@@ -486,6 +490,13 @@ button {
     border-radius: 12px;
     color: var(--main-text);
     padding: 6px 10px;
+}
+.inline-select {
     cursor: pointer;
 }
-
+.inline-input.orange {
+    border: 1px solid #ff8b23;
+}
+.inline-input::placeholder {
+    color: #777;
+}
