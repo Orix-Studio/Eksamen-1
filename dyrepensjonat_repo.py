@@ -10,6 +10,9 @@ from db import get_connection
 class InvalidDate(Exception):
     """Date is not valid."""
 
+class InvalidEmail(Exception):
+    """Email is not valid."""
+
 class NotFound(Exception):
     """Row could not be found with this ID."""
 
@@ -44,27 +47,27 @@ def validate_dates(check_in, check_out):
 def validate_email(email):
     """Validate email format with different sets of rules."""
     if not email:
-        raise ValueError("Email cannot be empty.")
+        raise InvalidEmail("Email cannot be empty.")
 
     if email.count("@") != 1:
-        raise ValueError("Email must contain exactly one '@'.")
+        raise InvalidEmail("Email must contain exactly one '@'.")
 
     local, domain = email.split("@")
 
     if not local:
-        raise ValueError("Email cannot start with '@'.")
+        raise InvalidEmail("Email cannot start with '@'.")
 
     if not domain:
-        raise ValueError("Email must contain a domain.")
+        raise InvalidEmail("Email must contain a domain.")
 
     if "." not in domain:
-        raise ValueError("Email domain must contain a '.'.")
+        raise InvalidEmail("Email domain must contain a '.'.")
 
     if domain.startswith(".") or domain.endswith("."):
-        raise ValueError("Email domain cannot start or end with '.'.")
+        raise InvalidEmail("Email domain cannot start or end with '.'.")
 
     if ".." in domain:
-        raise ValueError("Email domain cannot contain consecutive dots.")
+        raise InvalidEmail("Email domain cannot contain consecutive dots.")
 
 
 def validate_int(num):

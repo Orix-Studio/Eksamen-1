@@ -42,6 +42,8 @@ def edit_owner_info(owner_id):
             )
         except repo.DuplicateContactInfo:
             flash("E-post eller telefonnummer er allerede i bruk.", "error")
+        except repo.InvalidEmail:
+            flash("Ugyldig e-post.")
         else:
             flash("Eierinformasjon er oppdatert.", "success")
     elif warning and not error:
