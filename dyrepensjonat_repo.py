@@ -16,6 +16,9 @@ class NotFound(Exception):
 class DuplicateContactInfo(Exception):
     """Contact information is already in use for another user."""
 
+class DuplicateRoomInfo(Exception):
+    """Room information is already in use for another room."""
+
 class PetUnavailable(Exception):
     """Pet is already booked for these dates."""
 
@@ -707,6 +710,104 @@ def delete_stay(stay_id):
 
         if cursor.rowcount == 0:
             raise NotFound(f"Stay #{stay_id} was not found in the database.")
+        conn.commit()
+
+    except mysql.connector.Error:
+        conn.rollback()
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_room_number(room_id, room_number):
+    """Edit room number for a room."""
+    if not room_id or not room_number:
+        raise ValueError("Room ID or Room number was not parsed with the room change.")
+
+    room_id = validate_int(room_id)
+    _room_exists(room_id)
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+                UPDATE rooms
+                SET room_number = %s
+                WHERE room_id = %s
+            """, (room_number, room_id))
+
+        conn.commit()
+
+    except mysql.connector.Error as err:
+        conn.rollback()
+        if err.errno == 1062:
+            raise DuplicateRoomInfo("Romnummeret er allerede i bruk.") from err
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_room_type(room_id, room_type):
+    """Edit room number for a room."""
+    if not room_id or not room_type:
+        raise ValueError("Room ID or Room type was not parsed with the room change.")
+
+    room_id = validate_int(room_id)
+    _room_exists(room_id)
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+                UPDATE rooms
+                SET room_type = %s
+                WHERE room_id = %s
+            """, (room_type, room_id))
+
+        conn.commit()
+
+    except mysql.connector.Error:
+        conn.rollback()
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_room_price(room_id, daily_rate):
+    """Edit room number for a room."""
+    if not room_id or not daily_rate:
+        raise ValueError("Room ID or Room price was not parsed with the room change.")
+
+    room_id = validate_int(room_id)
+    _room_exists(room_id)
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+                UPDATE rooms
+                SET daily_rate = %s
+                WHERE room_id = %s
+            """, (daily_rate, room_id))
+
         conn.commit()
 
     except mysql.connector.Error:

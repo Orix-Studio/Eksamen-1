@@ -1,6 +1,163 @@
 {% extends "base.html" %}
 {% block title%}Rom {{ room.room_number }}{% endblock%}
-
 {% block content %}
-    <h1>{{ room.room_number }}</h1>
+
+<div class="stay-wrapper">
+    <div class="stay-container">
+        <div class="card-row">
+            <form class="card-grow flex-split-bottom bg-p" method="POST" action="{{ url_for('rooms.edit_room_number', room_id=room.room_id) }}">
+                <div>
+                    <div class="card-label">#{{ room.room_id }}</div>
+                    <div class="card-subvalue value-mt lighter">Rom nr.</div>
+                    <div class="card-value value-mt" id="room-number-{{ room.room_id }}">{{ room.room_number }}</div>
+                    <div id="room-number-input-{{ room.room_id }}"hidden>
+                        <input class="inline-input" placeholder="F. eks. ST-100" type="text" name="room_number" id="room_number" value="{{ room.room_number }}">
+                    </div>
+                </div>
+                <button id="room-number-edit-button-{{ room.room_id }}" class="change-button white" type="button" onclick="toggleRoomNumberForm('{{ room.room_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
+                         color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.78181 16.3092L3 21L7.69086 20.2182C8.50544 20.0825 9.25725 19.6956 9.84119 19.1116L20.4198 8.53288C21.1934 7.75922 21.1934 6.5049 20.4197 5.73126L18.2687 3.58024C17.495 2.80658 16.2406 2.80659 15.4669 3.58027L4.88841 14.159C4.30447 14.7429 3.91757 15.4947 3.78181 16.3092Z"></path>
+                        <path d="M14 6L18 10"></path>
+                    </svg>
+                </button>
+                <div id="room-number-control-buttons-{{ room.room_id }}" class="change-button-flex bottom"hidden>
+                    <button class="change-button white" type="button" onclick="toggleRoomNumberForm('{{ room.room_id }}')">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button white" type="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+
+
+        <div class="card-row">
+            <form class="card-grow flex-split-bottom bg-p" method="POST" action="{{ url_for('rooms.edit_room_type', room_id=room.room_id) }}">
+                <div>
+                    <div class="card-subvalue lighter">Type</div>
+                    <div class="card-value value-mt" id="room-type-{{ room.room_id }}">{{ room.room_type }}</div>
+                    <div id="room-type-input-{{ room.room_id }}"hidden>
+                        <input class="inline-input" placeholder="F. eks. Stor" type="text" name="room_type" id="room_type" value="{{ room.room_type }}">
+                    </div>
+                </div>
+                <button id="room-type-edit-button-{{ room.room_id }}" class="change-button white" type="button" onclick="toggleRoomTypeForm('{{ room.room_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
+                         color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.78181 16.3092L3 21L7.69086 20.2182C8.50544 20.0825 9.25725 19.6956 9.84119 19.1116L20.4198 8.53288C21.1934 7.75922 21.1934 6.5049 20.4197 5.73126L18.2687 3.58024C17.495 2.80658 16.2406 2.80659 15.4669 3.58027L4.88841 14.159C4.30447 14.7429 3.91757 15.4947 3.78181 16.3092Z"></path>
+                        <path d="M14 6L18 10"></path>
+                    </svg>
+                </button>
+                <div id="room-type-control-buttons-{{ room.room_id }}" class="change-button-flex bottom"hidden>
+                    <button class="change-button white" type="button" onclick="toggleRoomTypeForm('{{ room.room_id }}')">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button white" type="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <form class="card-grow green flex-split-bottom bg-p" method="POST" action="{{ url_for('rooms.edit_room_price', room_id=room.room_id) }}">
+                <div>
+                    <div class="card-subvalue lighter">Dagspris</div>
+                    <div class="card-value value-mt" id="room-price-{{ room.room_id }}">{{ room.daily_rate }} kr</div>
+                    <div id="room-price-input-{{ room.room_id }}"hidden>
+                        <input class="inline-input" placeholder="0" type="number" step="0.01" name="daily_rate" id="daily_rate" value="{{ room.daily_rate }}">
+                    </div>
+                </div>
+                <button id="room-price-edit-button-{{ room.room_id }}" class="change-button green" type="button" onclick="toggleRoomForm('{{ room.room_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
+                         color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.78181 16.3092L3 21L7.69086 20.2182C8.50544 20.0825 9.25725 19.6956 9.84119 19.1116L20.4198 8.53288C21.1934 7.75922 21.1934 6.5049 20.4197 5.73126L18.2687 3.58024C17.495 2.80658 16.2406 2.80659 15.4669 3.58027L4.88841 14.159C4.30447 14.7429 3.91757 15.4947 3.78181 16.3092Z"></path>
+                        <path d="M14 6L18 10"></path>
+                    </svg>
+                </button>
+                <div id="room-price-control-buttons-{{ room.room_id }}" class="change-button-flex bottom"hidden>
+                    <button class="change-button white" type="button" onclick="toggleRoomForm('{{ room.room_id }}')">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button white" type="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <a class="go-back-link" href="{{ url_for('rooms.rooms_list') }}">< Gå tilbake</a>
+</div>
+
+
+<script>
+
+    function toggleRoomNumberForm(roomId) {
+        const elements = [
+            document.getElementById(`room-number-${roomId}`),
+            document.getElementById(`room-number-input-${roomId}`),
+            document.getElementById(`room-number-edit-button-${roomId}`),
+            document.getElementById(`room-number-control-buttons-${roomId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+    function toggleRoomTypeForm(roomId) {
+        const elements = [
+            document.getElementById(`room-type-${roomId}`),
+            document.getElementById(`room-type-input-${roomId}`),
+            document.getElementById(`room-type-edit-button-${roomId}`),
+            document.getElementById(`room-type-control-buttons-${roomId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+    function toggleRoomForm(roomId) {
+        const elements = [
+            document.getElementById(`room-price-${roomId}`),
+            document.getElementById(`room-price-input-${roomId}`),
+            document.getElementById(`room-price-edit-button-${roomId}`),
+            document.getElementById(`room-price-control-buttons-${roomId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
+
 {% endblock%}

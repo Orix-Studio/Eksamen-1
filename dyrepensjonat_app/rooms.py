@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, abort
+from flask import Blueprint, render_template, abort, flash, redirect, url_for, request
 import dyrepensjonat_repo as repo
+from .validation import validate_room_number_change, validate_room_type_change, validate_daily_rate_change
 
 bp = Blueprint("rooms", __name__)
 
@@ -10,9 +11,90 @@ def rooms_list():
     return render_template("rooms.html", rooms = rooms)
 
 
+
 @bp.route("/rom/<int:room_id>")
 def room_detail(room_id):
     room = repo.get_room(room_id)
     if room is None:
         abort(404)
     return render_template("room.html", room = room)
+
+
+
+@bp.route("/row/<int:room_id>/endre-nummer", methods=["POST"])
+def edit_room_number(room_id):
+    room = repo.get_room(room_id)
+    if room is None:
+        abort(404)
+
+    error, warning = validate_room_number_change(request.form, room["room_number"])
+    room_number = request.form.get("room_number")
+    if not error and not warning:
+        try:
+            repo.edit_room_number(
+                room_id,
+                room_number
+            )
+        except repo.NotFound:
+            flash("Kunne ikke finne gjeldende rom i databasen.", "error")
+        except repo.DuplicateRoomInfo:
+            flash("Dette romnummeret er allerede i bruk.", "error")
+        else:
+            flash("Romnummeret er oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
+    else:
+        flash(error, "error")
+    return redirect(url_for("rooms.room_detail", room_id=room_id))
+
+
+
+@bp.route("/row/<int:room_id>/endre-type", methods=["POST"])
+def edit_room_type(room_id):
+    room = repo.get_room(room_id)
+    if room is None:
+        abort(404)
+
+    error, warning = validate_room_type_change(request.form, room["room_type"])
+    room_type = request.form.get("room_type")
+    if not error and not warning:
+        try:
+            repo.edit_room_type(
+                room_id,
+                room_type
+            )
+        except repo.NotFound:
+            flash("Kunne ikke finne gjeldende rom i databasen.", "error")
+        else:
+            flash("Romtype er oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
+    else:
+        flash(error, "error")
+    return redirect(url_for("rooms.room_detail", room_id=room_id))
+
+
+
+@bp.route("/row/<int:room_id>/endre-pris", methods=["POST"])
+def edit_room_price(room_id):
+    room = repo.get_room(room_id)
+    if room is None:
+        abort(404)
+
+    error, warning = validate_daily_rate_change(request.form, room["daily_rate"])
+    daily_rate = request.form.get("daily_rate")
+    if not error and not warning:
+        try:
+            repo.edit_room_price(
+                room_id,
+                daily_rate
+            )
+        except repo.NotFound:
+            flash("Kunne ikke finne gjeldende rom i databasen.", "error")
+        else:
+            flash("Prisen er oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
+    else:
+        flash(error, "error")
+    return redirect(url_for("rooms.room_detail", room_id=room_id))

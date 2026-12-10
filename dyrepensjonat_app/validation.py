@@ -44,8 +44,7 @@ def validate_date_change(form, check_in, check_out):
         "check_in": form.get("check_in", "").strip(),
         "check_out": form.get("check_out", "").strip(),
     }
-    error = ""
-    warning = ""
+    error, warning = "", ""
     if not data["check_in"]:
         error = "Du må oppgi en dato for innsjekk."
     elif not data["check_out"]:
@@ -66,8 +65,8 @@ def validate_pet_change(form):
         error = "Velg et kjæledyr."
         return error
     elif not data["pet_id"].isdigit():
-        errors = "Ugyldig kjæledyr-ID."
-        return errors
+        error = "Ugyldig kjæledyr-ID."
+        return error
 
     return error
 
@@ -86,3 +85,55 @@ def validate_room_change(form):
         return error
 
     return error
+
+
+
+def validate_room_number_change(form, current_room_number):
+    data = {
+        "room_number": form.get("room_number", "").strip(),
+    }
+    error, warning = "", ""
+    if not data["room_number"]:
+        error = "Du må oppgi et romnummer"
+    elif data["room_number"] == current_room_number:
+        warning = "Romnummeret er identisk med det forrige."
+
+    return error, warning
+
+
+
+def validate_room_type_change(form, current_room_type):
+    data = {
+        "room_type": form.get("room_type", "").strip(),
+    }
+    error, warning = "", ""
+    if not data["room_type"]:
+        error = "Du må oppgi en romtype."
+    elif data["room_type"] == current_room_type:
+        warning = "Romtype er identisk med det forrige."
+
+    return error, warning
+
+
+
+def validate_daily_rate_change(form, current_daily_rate):
+    data = {
+        "daily_rate": form.get("daily_rate", "").strip(),
+    }
+    error, warning = "", ""
+    if not data["daily_rate"]:
+        error = "Du må oppgi en pris for rommet."
+    elif data["daily_rate"] == current_daily_rate:
+        warning = "Prisen er identisk med den forrige."
+    else:
+        try:
+            daily_rate = float(data["daily_rate"])
+        except ValueError:
+            error = "Prisen må være et gyldig tall."
+        else:
+            if daily_rate <= 0:
+                error = "Prisen må være større enn 0."
+            elif daily_rate == float(current_daily_rate):
+                warning = "Prisen er identisk med den forrige."
+
+    return error, warning

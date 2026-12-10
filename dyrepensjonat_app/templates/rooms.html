@@ -8,7 +8,8 @@
         <a href="{{ url_for('rooms.room_detail', room_id=r.room_id) }}" class="list-card">
             <div class="card-secondary">
                 <div class="card-grow">
-                    <div class="card-subvalue lighter">Rom nr.</div>
+                    <div class="card-label">#{{ r.room_id }}</div>
+                    <div class="card-subvalue value-mt lighter">Rom nr.</div>
                     <div class="card-value value-mt">{{ r.room_number }}</div>
                 </div>
             </div>
