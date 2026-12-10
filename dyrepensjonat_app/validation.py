@@ -51,6 +51,15 @@ def validate_date_change(form, check_in, check_out):
         error = "Du må oppgi en dato for utsjekk."
     elif check_in == data["check_in"] and check_out == data["check_out"]:
         warning = "Du endret ingen av datoene."
+    else:
+        try:
+            start = datetime.strptime(data["check_in"], "%Y-%m-%d").date()
+            end = datetime.strptime(data["check_out"], "%Y-%m-%d").date()
+        except ValueError:
+            error = "Én eller flere datoer er ugyldige."
+        else:
+            if start >= end:
+                error = "Utsjekk må være etter innsjekksdato."
 
     return error, warning
 
@@ -95,6 +104,8 @@ def validate_room_number_change(form, current_room_number):
     error, warning = "", ""
     if not data["room_number"]:
         error = "Du må oppgi et romnummer"
+    elif len(data["room_number"]) > 10:
+        error = "Romnummer kan ikke overstige 10 tegn."
     elif data["room_number"] == current_room_number:
         warning = "Romnummeret er identisk med det forrige."
 
@@ -109,6 +120,8 @@ def validate_room_type_change(form, current_room_type):
     error, warning = "", ""
     if not data["room_type"]:
         error = "Du må oppgi en romtype."
+    elif len(data["room_type"]) > 40:
+        error = "Romtype kan ikke overstige 40 tegn."
     elif data["room_type"] == current_room_type:
         warning = "Romtype er identisk med det forrige."
 
@@ -149,6 +162,12 @@ def validate_owner_info_change(form, current_name, current_email, current_phone)
     error, warning = "", ""
     if not data["owner_name"] or not data["owner_email"] or not data["owner_phone"]:
         error = "Et eller flere felter er tomme."
+    elif len(data["owner_name"]) > 100:
+        error = "Navn kan ikke overstige 100 tegn."
+    elif len(data["owner_email"]) > 120:
+        error = "E-post kan ikke overstige 120 tegn."
+    elif len(data["owner_phone"]) > 20:
+        error = "Telefonnummer kan ikke overstige 20 tegn."
     elif data["owner_name"] == current_name and data["owner_email"] == current_email and data["owner_phone"] == current_phone:
         warning = "Du endret ingen data."
 
