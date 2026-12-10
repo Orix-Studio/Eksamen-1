@@ -65,35 +65,45 @@ def validate_date_change(form, check_in, check_out):
 
 
 
-def validate_pet_change(form):
+def validate_pet_change(form, current_pet_id):
     data = {
         "pet_id": form.get("pet_id", "").strip(),
     }
-    error = ""
+    error, warning = "", ""
     if not data["pet_id"]:
         error = "Velg et kjæledyr."
-        return error
-    elif not data["pet_id"].isdigit():
-        error = "Ugyldig kjæledyr-ID."
-        return error
+    else:
+        try:
+            pet_id = int(data["pet_id"])
+            current_pet_id = int(current_pet_id)
+        except ValueError:
+            error = "Kjæledyr ID må være et gyldig tall."
+        else:
+            if pet_id == current_pet_id:
+                warning = "Samme dyr ble valgt."
 
-    return error
+    return error, warning
 
 
 
-def validate_room_change(form):
+def validate_room_change(form, current_room_id):
     data = {
         "room_id": form.get("room_id", "").strip(),
     }
-    error = ""
+    error, warning = "", ""
     if not data["room_id"]:
-        error = "Velg et rom"
-        return error
-    elif not data["room_id"].isdigit():
-        error = "Ugyldig rom-id"
-        return error
+        error = "Velg et rom."
+    else:
+        try:
+            room_id = int(data["room_id"])
+            current_room_id = int(current_room_id)
+        except ValueError:
+            error = "Rom ID må være et gyldig tall."
+        else:
+            if room_id == current_room_id:
+                warning = "Samme rom ble valgt."
 
-    return error
+    return error, warning
 
 
 

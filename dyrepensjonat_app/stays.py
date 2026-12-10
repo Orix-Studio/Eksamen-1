@@ -95,8 +95,8 @@ def edit_stay_pet(stay_id):
     if stay is None:
         abort(404)
 
-    error = validate_pet_change(request.form)
-    if not error:
+    error, warning = validate_pet_change(request.form, stay["pet_id"])
+    if not error and not warning:
         new_pet_id = request.form.get("pet_id")
         try:
             repo.edit_stay_pet(
@@ -113,6 +113,8 @@ def edit_stay_pet(stay_id):
             flash("Oppholdet eller dyret ble ikke funnet i databasen. Prøv igjen.", "error")
         else:
             flash("Kjæledyr er oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
     else:
         flash(error, "error")
     return redirect(url_for("stays.stay_detail", stay_id=stay_id))
@@ -125,8 +127,8 @@ def edit_stay_room(stay_id):
     if stay is None:
         abort(404)
 
-    error = validate_room_change(request.form)
-    if not error:
+    error, warning = validate_room_change(request.form, stay["room_id"])
+    if not error and not warning:
         new_room_id = request.form.get("room_id")
         try:
             repo.edit_stay_room(
@@ -143,6 +145,8 @@ def edit_stay_room(stay_id):
             flash("Oppholdet eller rommet ble ikke funnet i databasen. Prøv igjen.", "error")
         else:
             flash("Romnummer er oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
     else:
         flash(error, "error")
     return redirect(url_for("stays.stay_detail", stay_id=stay_id))
