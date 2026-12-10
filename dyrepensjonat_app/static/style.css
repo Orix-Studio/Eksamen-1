@@ -179,6 +179,10 @@ button {
     color: #E8F5E9FF;
     background: #115700;
 }
+.flash.warning {
+    color: #f5ebe8;
+    background: #673400;
+}
 .flash.error {
     color: #f5e8e8;
     background: #570000;

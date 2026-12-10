@@ -39,6 +39,24 @@ def validate_stay(form):
 
 
 
+def validate_date_change(form, check_in, check_out):
+    data = {
+        "check_in": form.get("check_in", "").strip(),
+        "check_out": form.get("check_out", "").strip(),
+    }
+    error = ""
+    warning = ""
+    if not data["check_in"]:
+        error = "Du må oppgi en dato for innsjekk."
+    elif not data["check_out"]:
+        error = "Du må oppgi en dato for utsjekk."
+    elif check_in == data["check_in"] and check_out == data["check_out"]:
+        warning = "Du endret ingen av datoene."
+
+    return error, warning
+
+
+
 def validate_pet_change(form):
     data = {
         "pet_id": form.get("pet_id", "").strip(),

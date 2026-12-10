@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, abort, flash, request, url_for, redirect
 import dyrepensjonat_repo as repo
-from.validation import validate_stay, validate_pet_change, validate_room_change
+from.validation import validate_stay, validate_date_change, validate_pet_change, validate_room_change
 
 bp = Blueprint("stays", __name__)
 
@@ -61,25 +61,30 @@ def edit_stay_dates(stay_id):
     if stay is None:
         abort(404)
 
-    check_in = request.form.get("check_in")
-    check_out = request.form.get("check_out")
-
-    try:
-        repo.edit_stay_dates(
-            stay_id,
-            stay["pet_id"],
-            stay["room_id"],
-            check_in,
-            check_out
-        )
-    except repo.InvalidDate:
-        flash("Ugyldig dato. Utsjekk må være etter innsjekk.", "error")
-    except repo.PetUnavailable:
-        flash("Dyret er allerede booket i denne perioden.", "error")
-    except repo.RoomUnavailable:
-        flash("Rommet er allerede opptatt i denne perioden.", "error")
+    error, warning = validate_date_change(request.form, stay["check_in"].isoformat(), stay["check_out"].isoformat())
+    if not error and not warning:
+        check_in = request.form.get("check_in")
+        check_out = request.form.get("check_out")
+        try:
+            repo.edit_stay_dates(
+                stay_id,
+                stay["pet_id"],
+                stay["room_id"],
+                check_in,
+                check_out
+            )
+        except repo.InvalidDate:
+            flash("Ugyldig dato. Utsjekk må være etter innsjekk.", "error")
+        except repo.PetUnavailable:
+            flash("Dyret er allerede booket i denne perioden.", "error")
+        except repo.RoomUnavailable:
+            flash("Rommet er allerede opptatt i denne perioden.", "error")
+        else:
+            flash("Datoene er oppdatert.", "success")
+    elif warning:
+        flash(warning, "warning")
     else:
-        flash("Datoene er oppdatert.", "success")
+        flash(error, "error")
     return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_dates_form=None))
 
 
@@ -90,9 +95,9 @@ def edit_stay_pet(stay_id):
     if stay is None:
         abort(404)
 
-    new_pet_id = request.form.get("pet_id")
     error = validate_pet_change(request.form)
     if not error:
+        new_pet_id = request.form.get("pet_id")
         try:
             repo.edit_stay_pet(
                 stay_id,
@@ -120,9 +125,9 @@ def edit_stay_room(stay_id):
     if stay is None:
         abort(404)
 
-    new_room_id = request.form.get("room_id")
     error = validate_room_change(request.form)
     if not error:
+        new_room_id = request.form.get("room_id")
         try:
             repo.edit_stay_room(
                 stay_id,
