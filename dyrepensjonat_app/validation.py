@@ -137,3 +137,19 @@ def validate_daily_rate_change(form, current_daily_rate):
                 warning = "Prisen er identisk med den forrige."
 
     return error, warning
+
+
+
+def validate_owner_info_change(form, current_name, current_email, current_phone):
+    data = {
+        "owner_name": form.get("owner_name", "").strip(),
+        "owner_email": form.get("owner_email", "").strip(),
+        "owner_phone": form.get("owner_phone", "").strip(),
+    }
+    error, warning = "", ""
+    if not data["owner_name"] or not data["owner_email"] or not data["owner_phone"]:
+        error = "Et eller flere felter er tomme."
+    elif data["owner_name"] == current_name and data["owner_email"] == current_email and data["owner_phone"] == current_phone:
+        warning = "Du endret ingen data."
+
+    return error, warning

@@ -1,6 +1,90 @@
 {% extends "base.html" %}
 {% block title%}{{ owner.name }}{% endblock%}
-
 {% block content %}
-    <h1>{{ owner.name }}</h1>
+
+<div class="stay-wrapper">
+    <div class="stay-container">
+        <div class="card-main">
+            <div class="card-i-container">
+                <img class="card-i" src="../static/assets/owner-icon.svg" alt="">
+            </div>
+            <div class="main-info-flex more-gap flex-grow">
+                <div id="owner-id-{{ owner.owner_id }}" class="card-label">#{{ owner.owner_id }}</div>
+                <div id="owner-name-{{ owner.owner_id }}" class="card-value bigger value-mt-s">{{ owner.name }}</div>
+                <div id="owner-contact-info-{{ owner.owner_id }}" class="card-subvalue value-mt">{{ owner.phone }} // {{ owner.email }}</div>
+                <form id="owner-form-{{ owner.owner_id }}" class="inline-form" method="POST" action="{{ url_for('owners.edit_owner_info', owner_id=owner.owner_id) }}" hidden>
+                    <div class="grid-2-form">
+                        <input class="inline-input" placeholder="Oppgi navn" type="text" name="owner_name" id="owner_name" value="{{ owner.name }}">
+                        <input class="inline-input" placeholder="Oppgi telefon" type="text" name="owner_phone" id="owner_phone" value="{{ owner.phone }}">
+                        <input class="inline-input grid-span-2" placeholder="Oppgi e-post" type="text" name="owner_email" id="owner_email" value="{{ owner.email }}">
+                    </div>
+                    <div class="change-button-flex down">
+                    <button class="change-button" type="button" onclick="toggleNameForm('{{ owner.owner_id }}')">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button" type="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                        </svg>
+                    </button>
+                    </div>
+                </form>
+            </div>
+            <div class="change-button-flex" id="owner-edit-button-flex-{{ owner.owner_id }}">
+                <button class="change-button top" type="button" onclick="toggleNameForm('{{ owner.owner_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
+                         color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.78181 16.3092L3 21L7.69086 20.2182C8.50544 20.0825 9.25725 19.6956 9.84119 19.1116L20.4198 8.53288C21.1934 7.75922 21.1934 6.5049 20.4197 5.73126L18.2687 3.58024C17.495 2.80658 16.2406 2.80659 15.4669 3.58027L4.88841 14.159C4.30447 14.7429 3.91757 15.4947 3.78181 16.3092Z"></path>
+                        <path d="M14 6L18 10"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="card-secondary down">
+            {% if pets %}
+            <div class="card-grow">
+                <div class="card-subvalue lighter">Kjæledyr</div>
+            </div>
+            {% for p in pets %}
+            <a href="{{ url_for('pets.pet_detail', pet_id=p.pet_id) }}" class="card-grow">
+                <div class="card-value">{{ p.name }}</div>
+                <div class="card-subvalue lighter value-mt">{{ p.species }},</div>
+                <div class="card-subvalue lighter">{{ p.breed }}</div>
+            </a>
+            {% endfor %}
+            {% else %}
+            <div class="card-subvalue lighter text-center">Ingen registrerte dyr.</div>
+            {% endif %}
+        </div>
+    </div>
+    <a class="go-back-link" href="{{ url_for('owners.owners_list') }}">< Gå til eieroversikt</a>
+</div>
+
+
+<script>
+    
+    function toggleNameForm(stayId) {
+        const elements = [
+            document.getElementById(`owner-id-${stayId}`),
+            document.getElementById(`owner-name-${stayId}`),
+            document.getElementById(`owner-contact-info-${stayId}`),
+            document.getElementById(`owner-edit-button-flex-${stayId}`),
+            document.getElementById(`owner-form-${stayId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+    
+</script>
+
 {% endblock%}

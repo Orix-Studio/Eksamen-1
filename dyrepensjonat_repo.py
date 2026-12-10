@@ -330,6 +330,27 @@ def get_owner(owner_id):
 
 
 
+def get_owner_pets(owner_id):
+    """Return every registered pet for an owner with additional information."""
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT pet_id, name, species, breed
+            FROM pets
+            WHERE owner_id = %s
+        """, (owner_id,))
+        return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
 def get_all_pets():
     """Return every registered pet with additional information."""
     conn = get_connection()
@@ -681,6 +702,45 @@ def edit_stay_dates(stay_id, pet_id, room_id, check_in, check_out):
 
     except mysql.connector.Error:
         conn.rollback()
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_owner_info(owner_id, name, email, phone):
+    """Edit owner info."""
+    if not name or not email or not phone or not email:
+        raise ValueError("Owner info was not parsed with the owner change.")
+    elif not owner_id:
+        raise ValueError("Owner id was not parsed with the owner change.")
+
+    owner_id = validate_int(owner_id)
+    _owner_exists(owner_id)
+    email = email.strip().lower()
+    validate_email(email)
+    phone = phone.strip()
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE owners
+            SET name = %s, email = %s, phone = %s
+            WHERE owner_id = %s
+        """, (name, email, phone, owner_id))
+
+        conn.commit()
+
+    except mysql.connector.Error as err:
+        conn.rollback()
+        if err.errno == 1062:
+            raise DuplicateContactInfo("Email or phone number is already in use.") from err
         raise
 
     finally:
