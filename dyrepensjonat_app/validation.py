@@ -43,13 +43,15 @@ def validate_pet_change(form):
     data = {
         "pet_id": form.get("pet_id", "").strip(),
     }
-    errors = {}
+    error = ""
     if not data["pet_id"]:
-        errors["pet_id"] = "Velg et kjæledyr."
+        error = "Velg et kjæledyr."
+        return error
     elif not data["pet_id"].isdigit():
-        errors["pet_id"] = "Ugyldig kjæledyr-ID."
+        errors = "Ugyldig kjæledyr-ID."
+        return errors
 
-    return data, errors
+    return error
 
 
 
@@ -57,12 +59,12 @@ def validate_room_change(form):
     data = {
         "room_id": form.get("room_id", "").strip(),
     }
-    errors = ""
+    error = ""
     if not data["room_id"]:
-        errors = "Velg et rom"
-        return errors
+        error = "Velg et rom"
+        return error
     elif not data["room_id"].isdigit():
-        errors = "Ugyldig rom-id"
-        return errors
+        error = "Ugyldig rom-id"
+        return error
 
-    return errors
+    return error

@@ -10,13 +10,13 @@
             </div>
             <div class="main-info-flex flex-grow">
                 <div class="card-label">#{{ stay.stay_id }}</div>
-                <div id="pet-name-{{ stay.stay_id }}" class="card-value bigger value-mt-s" {% if errors %}hidden{% endif %}>{{ stay.pet_name }}</div>
-                <div id="pet-species-{{ stay.stay_id }}" class="card-subvalue" {% if errors %}hidden{% endif %}>{{ stay.species }} / {{ stay.breed }}
+                <div id="pet-name-{{ stay.stay_id }}" class="card-value bigger value-mt-s">{{ stay.pet_name }}</div>
+                <div id="pet-species-{{ stay.stay_id }}" class="card-subvalue">{{ stay.species }} / {{ stay.breed }}
                 </div>
-                <form id="pet-form-{{ stay.stay_id }}" class="inline-form" method="POST" action="{{ url_for('stays.stay_detail', stay_id=stay.stay_id) }}" novalidate {% if errors %}{% else %}hidden{% endif %}>
+                <form id="pet-form-{{ stay.stay_id }}" class="inline-form" method="POST" action="{{ url_for('stays.edit_stay_pet', stay_id=stay.stay_id) }}" hidden>
                     <select class="inline-select" name="pet_id" id="pet_id">
                         {% for p in pets %}
-                        <option value="{{ p.pet_id }}" {% if (form.get('pet_id', stay.pet_id)|string) == (p.pet_id|string) %}selected{% endif %}>
+                        <option value="{{ p.pet_id }}" {% if stay.pet_id|string == p.pet_id|string %}selected{% endif %}>
                             {{ p.pet_name }} / {{ p.species }}
                         </option>
                         {% endfor %}
@@ -36,9 +36,8 @@
                         </svg>
                     </button>
                 </form>
-                {% if errors.pet_id %}<span id="pet-form-error-{{ stay.stay_id }}" class="form-error" {% if errors %}{% else %}hidden{% endif %}>{{ errors.pet_id }}</span>{% endif %}
             </div>
-            <div class="change-button-flex" id="pet-edit-button-flex-{{ stay.stay_id }}" {% if errors %}hidden{% endif %}>
+            <div class="change-button-flex" id="pet-edit-button-flex-{{ stay.stay_id }}">
                 <form method="POST" action="{{ url_for('stays.delete_stay', stay_id=stay.stay_id) }}" onsubmit="return confirm('Er du sikker på at du vil slette dette oppholdet?')">
                     <button class="change-button red top" role="submit">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
@@ -70,19 +69,19 @@
               action="{{ url_for('stays.edit_stay_dates', stay_id=stay.stay_id) }}">
             <div class="card-grow">
                 <div class="card-subvalue lighter">Innsjekk</div>
-                <div id="date-check-in-{{ stay.stay_id }}" class="card-value value-mt" {% if toggle_dates_form %}hidden{% endif %}>{{ stay.check_in }}</div>
-                <div id="date-check-in-input-{{ stay.stay_id }}" {% if not toggle_dates_form %}hidden{% endif %}>
+                <div id="date-check-in-{{ stay.stay_id }}" class="card-value value-mt">{{ stay.check_in }}</div>
+                <div id="date-check-in-input-{{ stay.stay_id }}"hidden>
                     <input class="inline-input orange" placeholder="YYYY-MM-DD" type="text" name="check_in" id="check_in" value="{{ stay.check_in }}">
                 </div>
             </div>
             <div class="card-grow">
                 <div class="card-subvalue lighter">Utsjekk</div>
-                <div id="date-check-out-{{ stay.stay_id }}" class="card-value value-mt" {% if toggle_dates_form %}hidden{% endif %}>{{ stay.check_out }}</div>
-                <div id="date-check-out-input-{{ stay.stay_id }}" {% if not toggle_dates_form %}hidden{% endif %}>
+                <div id="date-check-out-{{ stay.stay_id }}" class="card-value value-mt">{{ stay.check_out }}</div>
+                <div id="date-check-out-input-{{ stay.stay_id }}"hidden>
                     <input class="inline-input orange" placeholder="YYYY-MM-DD" type="text" name="check_out" id="check_out" value="{{ stay.check_out }}">
                 </div>
             </div>
-            <div id="date-control-buttons-{{ stay.stay_id }}" class="change-button-flex bottom" {% if not toggle_dates_form %}hidden{% endif %}>
+            <div id="date-control-buttons-{{ stay.stay_id }}" class="change-button-flex bottom"hidden>
                 <button class="change-button orange" type="button" onclick="toggleDatesForm('{{ stay.stay_id }}')">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                          height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -98,7 +97,7 @@
                     </svg>
                 </button>
             </div>
-            <button id="date-edit-button-{{ stay.stay_id }}" class="change-button bottom orange" type="button" onclick="toggleDatesForm('{{ stay.stay_id }}')" {% if toggle_dates_form %}hidden{% endif %}>
+            <button id="date-edit-button-{{ stay.stay_id }}" class="change-button bottom orange" type="button" onclick="toggleDatesForm('{{ stay.stay_id }}')">
                 <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                      height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                      stroke-linecap="round" stroke-linejoin="round">
@@ -129,19 +128,19 @@
 
 
         <div class="card-row">
-            <form class="card-grow flex-split-bottom bg-p" method="post" action="{{ url_for('stays.edit_stay_room', stay_id=stay.stay_id) }}">
+            <form class="card-grow flex-split-bottom bg-p" method="POST" action="{{ url_for('stays.edit_stay_room', stay_id=stay.stay_id) }}">
                 <div>
                     <div class="card-subvalue lighter">Rom nr.</div>
-                    <div class="card-value value-mt" id="room-number-{{ stay.stay_id }}" {% if toggle_room_form %}hidden{% endif %}>{{ stay.room_number }}</div>
-                    <div id="room-number-input-{{ stay.stay_id }}" {% if not toggle_room_form %}hidden{% endif %}>
+                    <div class="card-value value-mt" id="room-number-{{ stay.stay_id }}">{{ stay.room_number }}</div>
+                    <div id="room-number-input-{{ stay.stay_id }}"hidden>
                         <select class="inline-select" name="room_id" id="room_id">
                             {% for r in rooms %}
-                            <option value="{{ r.room_id }}" {% if (form.get('room_id', stay.room_id)|string) == (r.room_id|string) %}selected{% endif %}>{{ r.room_number }}</option>
+                            <option value="{{ r.room_id }}" {% if stay.room_id|string == r.room_id|string %}selected{% endif %}>{{ r.room_number }}</option>
                             {% endfor %}
                         </select>
                     </div>
                 </div>
-                <button id="room-edit-button-{{ stay.stay_id }}" class="change-button white" type="button" onclick="toggleRoomForm('{{ stay.stay_id }}')" {% if toggle_room_form %}hidden{% endif %}>
+                <button id="room-edit-button-{{ stay.stay_id }}" class="change-button white" type="button" onclick="toggleRoomForm('{{ stay.stay_id }}')">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                          height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -151,7 +150,7 @@
                         <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
                     </svg>
                 </button>
-                <div id="room-control-buttons-{{ stay.stay_id }}" class="change-button-flex bottom" {% if not toggle_room_form %}hidden{% endif %}>
+                <div id="room-control-buttons-{{ stay.stay_id }}" class="change-button-flex bottom"hidden>
                     <button class="change-button white" type="button" onclick="toggleRoomForm('{{ stay.stay_id }}')">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -190,7 +189,6 @@
             document.getElementById(`pet-species-${stayId}`),
             document.getElementById(`pet-edit-button-flex-${stayId}`),
             document.getElementById(`pet-form-${stayId}`),
-            document.getElementById(`pet-form-error-${stayId}`)
         ];
 
         elements.forEach(element => {

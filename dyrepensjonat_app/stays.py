@@ -20,23 +20,7 @@ def stay_detail(stay_id):
     rooms = repo.get_all_rooms()
     if stay is None:
         abort(404)
-
-    form, errors = {}, {}
-
-    if request.method == "POST":
-        form, errors = validate_pet_change(request.form)
-        if not errors:
-            try:
-                repo.edit_stay_pet(stay_id, form["pet_id"], stay["check_in"].isoformat(), stay["check_out"].isoformat())
-            except repo.PetUnavailable:
-                errors["pet_id"] = "Dyret er allerede booket mellom disse datoene."
-            except repo.InvalidDate as err:
-                errors["pet_id"] = str(err)
-            else:
-                flash("Kjæledyret er endret.", "success")
-                return redirect(url_for("stays.stay_detail", stay_id=stay_id))
-
-    return render_template("stay.html", stay=stay, pets=pets, rooms=rooms, form=form, errors=errors)
+    return render_template("stay.html", stay=stay, pets=pets, rooms=rooms)
 
 
 
@@ -97,6 +81,36 @@ def edit_stay_dates(stay_id):
     else:
         flash("Datoene er oppdatert.", "success")
     return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_dates_form=None))
+
+
+
+@bp.route("/opphold/<int:stay_id>/dyr", methods=["POST"])
+def edit_stay_pet(stay_id):
+    stay = repo.get_stay(stay_id)
+    if stay is None:
+        abort(404)
+
+    new_pet_id = request.form.get("pet_id")
+    error = validate_pet_change(request.form)
+    if not error:
+        try:
+            repo.edit_stay_pet(
+                stay_id,
+                new_pet_id,
+                stay["check_in"].isoformat(),
+                stay["check_out"].isoformat()
+            )
+        except repo.PetUnavailable:
+            flash("Kjæledyret er allerede booket eller delvis booket for datoene på dette oppholdet.", "error")
+        except repo.InvalidDate:
+            flash("Datoene for oppholdet er ugyldige.", "error")
+        except repo.NotFound:
+            flash("Oppholdet eller dyret ble ikke funnet i databasen. Prøv igjen.", "error")
+        else:
+            flash("Kjæledyr er oppdatert.", "success")
+    else:
+        flash(error, "error")
+    return redirect(url_for("stays.stay_detail", stay_id=stay_id))
 
 
 
