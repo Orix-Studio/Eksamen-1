@@ -21,7 +21,7 @@ def room_detail(room_id):
 
 
 
-@bp.route("/row/<int:room_id>/endre-nummer", methods=["POST"])
+@bp.route("/rom/<int:room_id>/endre-nummer", methods=["POST"])
 def edit_room_number(room_id):
     room = repo.get_room(room_id)
     if room is None:
@@ -49,7 +49,7 @@ def edit_room_number(room_id):
 
 
 
-@bp.route("/row/<int:room_id>/endre-type", methods=["POST"])
+@bp.route("/rom/<int:room_id>/endre-type", methods=["POST"])
 def edit_room_type(room_id):
     room = repo.get_room(room_id)
     if room is None:
@@ -75,7 +75,7 @@ def edit_room_type(room_id):
 
 
 
-@bp.route("/row/<int:room_id>/endre-pris", methods=["POST"])
+@bp.route("/rom/<int:room_id>/endre-pris", methods=["POST"])
 def edit_room_price(room_id):
     room = repo.get_room(room_id)
     if room is None:
