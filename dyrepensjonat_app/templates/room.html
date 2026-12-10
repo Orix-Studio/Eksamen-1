@@ -9,12 +9,12 @@
                 <div>
                     <div class="card-label">#{{ room.room_id }}</div>
                     <div class="card-subvalue value-mt lighter">Rom nr.</div>
-                    <div class="card-value value-mt" id="room-number-{{ room.room_id }}">{{ room.room_number }}</div>
-                    <div id="room-number-input-{{ room.room_id }}"hidden>
+                    <div class="card-value value-mt" id="room-number">{{ room.room_number }}</div>
+                    <div id="room-number-input"hidden>
                         <input class="inline-input" placeholder="F. eks. ST-100" type="text" name="room_number" id="room_number" value="{{ room.room_number }}">
                     </div>
                 </div>
-                <button id="room-number-edit-button-{{ room.room_id }}" class="change-button white" type="button" onclick="toggleRoomNumberForm('{{ room.room_id }}')">
+                <button id="room-number-edit-button" class="change-button white" type="button" onclick="toggleRoomNumberForm()">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
                          color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -22,8 +22,8 @@
                         <path d="M14 6L18 10"></path>
                     </svg>
                 </button>
-                <div id="room-number-control-buttons-{{ room.room_id }}" class="change-button-flex bottom"hidden>
-                    <button class="change-button white" type="button" onclick="toggleRoomNumberForm('{{ room.room_id }}')">
+                <div id="room-number-control-buttons" class="change-button-flex bottom"hidden>
+                    <button class="change-button white" type="button" onclick="toggleRoomNumberForm()">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -47,12 +47,12 @@
             <form class="card-grow flex-split-bottom bg-p" method="POST" action="{{ url_for('rooms.edit_room_type', room_id=room.room_id) }}">
                 <div>
                     <div class="card-subvalue lighter">Type</div>
-                    <div class="card-value value-mt" id="room-type-{{ room.room_id }}">{{ room.room_type }}</div>
-                    <div id="room-type-input-{{ room.room_id }}"hidden>
+                    <div class="card-value value-mt" id="room-type">{{ room.room_type }}</div>
+                    <div id="room-type-input"hidden>
                         <input class="inline-input" placeholder="F. eks. Stor" type="text" name="room_type" id="room_type" value="{{ room.room_type }}">
                     </div>
                 </div>
-                <button id="room-type-edit-button-{{ room.room_id }}" class="change-button white" type="button" onclick="toggleRoomTypeForm('{{ room.room_id }}')">
+                <button id="room-type-edit-button" class="change-button white" type="button" onclick="toggleRoomTypeForm()">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
                          color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -60,8 +60,8 @@
                         <path d="M14 6L18 10"></path>
                     </svg>
                 </button>
-                <div id="room-type-control-buttons-{{ room.room_id }}" class="change-button-flex bottom"hidden>
-                    <button class="change-button white" type="button" onclick="toggleRoomTypeForm('{{ room.room_id }}')">
+                <div id="room-type-control-buttons" class="change-button-flex bottom"hidden>
+                    <button class="change-button white" type="button" onclick="toggleRoomTypeForm()">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -81,12 +81,12 @@
             <form class="card-grow green flex-split-bottom bg-p" method="POST" action="{{ url_for('rooms.edit_room_price', room_id=room.room_id) }}">
                 <div>
                     <div class="card-subvalue lighter">Dagspris</div>
-                    <div class="card-value value-mt" id="room-price-{{ room.room_id }}">{{ room.daily_rate }} kr</div>
-                    <div id="room-price-input-{{ room.room_id }}"hidden>
+                    <div class="card-value value-mt" id="room-price">{{ room.daily_rate }} kr</div>
+                    <div id="room-price-input"hidden>
                         <input class="inline-input" placeholder="0" type="number" step="0.01" name="daily_rate" id="daily_rate" value="{{ room.daily_rate }}">
                     </div>
                 </div>
-                <button id="room-price-edit-button-{{ room.room_id }}" class="change-button green" type="button" onclick="toggleRoomForm('{{ room.room_id }}')">
+                <button id="room-price-edit-button" class="change-button green" type="button" onclick="toggleRoomForm()">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
                          color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -94,8 +94,8 @@
                         <path d="M14 6L18 10"></path>
                     </svg>
                 </button>
-                <div id="room-price-control-buttons-{{ room.room_id }}" class="change-button-flex bottom"hidden>
-                    <button class="change-button white" type="button" onclick="toggleRoomForm('{{ room.room_id }}')">
+                <div id="room-price-control-buttons" class="change-button-flex bottom"hidden>
+                    <button class="change-button white" type="button" onclick="toggleRoomForm()">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -119,12 +119,12 @@
 
 <script>
 
-    function toggleRoomNumberForm(roomId) {
+    function toggleRoomNumberForm() {
         const elements = [
-            document.getElementById(`room-number-${roomId}`),
-            document.getElementById(`room-number-input-${roomId}`),
-            document.getElementById(`room-number-edit-button-${roomId}`),
-            document.getElementById(`room-number-control-buttons-${roomId}`)
+            document.getElementById("room-number"),
+            document.getElementById("room-number-input"),
+            document.getElementById("room-number-edit-button"),
+            document.getElementById("room-number-control-buttons")
         ];
 
         elements.forEach(element => {
@@ -132,12 +132,12 @@
         });
     }
 
-    function toggleRoomTypeForm(roomId) {
+    function toggleRoomTypeForm() {
         const elements = [
-            document.getElementById(`room-type-${roomId}`),
-            document.getElementById(`room-type-input-${roomId}`),
-            document.getElementById(`room-type-edit-button-${roomId}`),
-            document.getElementById(`room-type-control-buttons-${roomId}`)
+            document.getElementById("room-type"),
+            document.getElementById("room-type-input"),
+            document.getElementById("room-type-edit-button"),
+            document.getElementById("room-type-control-buttons")
         ];
 
         elements.forEach(element => {
@@ -145,12 +145,12 @@
         });
     }
 
-    function toggleRoomForm(roomId) {
+    function toggleRoomForm() {
         const elements = [
-            document.getElementById(`room-price-${roomId}`),
-            document.getElementById(`room-price-input-${roomId}`),
-            document.getElementById(`room-price-edit-button-${roomId}`),
-            document.getElementById(`room-price-control-buttons-${roomId}`)
+            document.getElementById("room-price"),
+            document.getElementById("room-price-input"),
+            document.getElementById("room-price-edit-button"),
+            document.getElementById("room-price-control-buttons")
         ];
 
         elements.forEach(element => {

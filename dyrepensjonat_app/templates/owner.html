@@ -9,17 +9,17 @@
                 <img class="card-i" src="../static/assets/owner-icon.svg" alt="">
             </div>
             <div class="main-info-flex more-gap flex-grow">
-                <div id="owner-id-{{ owner.owner_id }}" class="card-label">#{{ owner.owner_id }}</div>
-                <div id="owner-name-{{ owner.owner_id }}" class="card-value bigger value-mt-s">{{ owner.name }}</div>
-                <div id="owner-contact-info-{{ owner.owner_id }}" class="card-subvalue value-mt">{{ owner.phone }} // {{ owner.email }}</div>
-                <form id="owner-form-{{ owner.owner_id }}" class="inline-form" method="POST" action="{{ url_for('owners.edit_owner_info', owner_id=owner.owner_id) }}" hidden>
+                <div id="toggle-owner-id" class="card-label">#{{ owner.owner_id }}</div>
+                <div id="toggle-owner-name" class="card-value bigger value-mt-s">{{ owner.name }}</div>
+                <div id="owner-contact-info" class="card-subvalue value-mt">{{ owner.phone }} // {{ owner.email }}</div>
+                <form id="owner-form" class="inline-form" method="POST" action="{{ url_for('owners.edit_owner_info', owner_id=owner.owner_id) }}" hidden>
                     <div class="grid-2-form">
                         <input class="inline-input" placeholder="Oppgi navn" type="text" name="owner_name" id="owner_name" value="{{ owner.name }}">
                         <input class="inline-input" placeholder="Oppgi telefon" type="text" name="owner_phone" id="owner_phone" value="{{ owner.phone }}">
                         <input class="inline-input grid-span-2" placeholder="Oppgi e-post" type="text" name="owner_email" id="owner_email" value="{{ owner.email }}">
                     </div>
                     <div class="change-button-flex down">
-                    <button class="change-button" type="button" onclick="toggleNameForm('{{ owner.owner_id }}')">
+                    <button class="change-button" type="button" onclick="toggleNameForm()">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -36,8 +36,8 @@
                     </div>
                 </form>
             </div>
-            <div class="change-button-flex" id="owner-edit-button-flex-{{ owner.owner_id }}">
-                <button class="change-button top" type="button" onclick="toggleNameForm('{{ owner.owner_id }}')">
+            <div class="change-button-flex" id="owner-edit-button-flex">
+                <button class="change-button top" type="button" onclick="toggleNameForm()">
                     <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
                          color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round" stroke-linejoin="round">
@@ -71,13 +71,13 @@
 
 <script>
     
-    function toggleNameForm(stayId) {
+    function toggleNameForm() {
         const elements = [
-            document.getElementById(`owner-id-${stayId}`),
-            document.getElementById(`owner-name-${stayId}`),
-            document.getElementById(`owner-contact-info-${stayId}`),
-            document.getElementById(`owner-edit-button-flex-${stayId}`),
-            document.getElementById(`owner-form-${stayId}`)
+            document.getElementById("toggle-owner-id"),
+            document.getElementById("toggle-owner-name"),
+            document.getElementById("owner-contact-info"),
+            document.getElementById("owner-edit-button-flex"),
+            document.getElementById("owner-form")
         ];
 
         elements.forEach(element => {
