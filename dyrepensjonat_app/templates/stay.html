@@ -129,22 +129,45 @@
 
 
         <div class="card-row">
-            <div class="card-grow bg-p">
-                <div class="card-subvalue lighter">Rom nr.</div>
-                <div class="card-value value-mt">
-                    {{ stay.room_number }}
-                    <button class="change-button white">
+            <form class="card-grow flex-split-bottom bg-p" method="post" action="{{ url_for('stays.edit_stay_room', stay_id=stay.stay_id) }}">
+                <div>
+                    <div class="card-subvalue lighter">Rom nr.</div>
+                    <div class="card-value value-mt" id="room-number-{{ stay.stay_id }}" {% if toggle_room_form %}hidden{% endif %}>{{ stay.room_number }}</div>
+                    <div id="room-number-input-{{ stay.stay_id }}" {% if not toggle_room_form %}hidden{% endif %}>
+                        <select class="inline-select" name="room_id" id="room_id">
+                            {% for r in rooms %}
+                            <option value="{{ r.room_id }}" {% if (form.get('room_id', stay.room_id)|string) == (r.room_id|string) %}selected{% endif %}>{{ r.room_number }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <button id="room-edit-button-{{ stay.stay_id }}" class="change-button white" type="button" onclick="toggleRoomForm('{{ stay.stay_id }}')" {% if toggle_room_form %}hidden{% endif %}>
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                         height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19.9999 17L3.99994 17"></path>
+                        <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
+                        <path d="M4.99994 7L19.9999 7"></path>
+                        <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                    </svg>
+                </button>
+                <div id="room-control-buttons-{{ stay.stay_id }}" class="change-button-flex bottom" {% if not toggle_room_form %}hidden{% endif %}>
+                    <button class="change-button white" type="button" onclick="toggleRoomForm('{{ stay.stay_id }}')">
                         <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
                              height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19.9999 17L3.99994 17"></path>
-                            <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
-                            <path d="M4.99994 7L19.9999 7"></path>
-                            <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button white" type="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
                         </svg>
                     </button>
                 </div>
-            </div>
+            </form>
             <div class="card-grow bg-p">
                 <div class="card-subvalue lighter">Type</div>
                 <div class="card-value value-mt">{{ stay.room_type }}</div>
@@ -183,6 +206,19 @@
             document.getElementById(`date-check-out-input-${stayId}`),
             document.getElementById(`date-control-buttons-${stayId}`,),
             document.getElementById(`date-edit-button-${stayId}`)
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+    function toggleRoomForm(stayId) {
+        const elements = [
+            document.getElementById(`room-number-${stayId}`),
+            document.getElementById(`room-number-input-${stayId}`),
+            document.getElementById(`room-control-buttons-${stayId}`,),
+            document.getElementById(`room-edit-button-${stayId}`)
         ];
 
         elements.forEach(element => {

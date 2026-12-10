@@ -1,8 +1,9 @@
 from flask import Blueprint, render_template, abort, flash, request, url_for, redirect
 import dyrepensjonat_repo as repo
-from.validation import validate_stay, validate_pet_change
+from.validation import validate_stay, validate_pet_change, validate_room_change
 
 bp = Blueprint("stays", __name__)
+
 
 
 @bp.route("/alle-opphold")
@@ -11,10 +12,12 @@ def stays_list():
     return render_template("stays.html", stays=stays)
 
 
+
 @bp.route("/opphold/<int:stay_id>", methods=["GET", "POST"])
 def stay_detail(stay_id):
     stay = repo.get_stay(stay_id)
     pets = repo.get_all_pets()
+    rooms = repo.get_all_rooms()
     if stay is None:
         abort(404)
 
@@ -33,7 +36,8 @@ def stay_detail(stay_id):
                 flash("Kjæledyret er endret.", "success")
                 return redirect(url_for("stays.stay_detail", stay_id=stay_id))
 
-    return render_template("stay.html", stay=stay, pets=pets, form=form, errors=errors)
+    return render_template("stay.html", stay=stay, pets=pets, rooms=rooms, form=form, errors=errors)
+
 
 
 @bp.route("/opphold/ny", methods=["GET", "POST"])
@@ -63,7 +67,8 @@ def add_new_stay():
                 else:
                     flash(f"Dyreopphold #{new_id} er opprettet.", "success")
                     return redirect(url_for("stays.stay_detail", stay_id=new_id))
-        return render_template("stay_form.html", form=form, errors=errors, pets=pets, rooms=rooms, toggle_pet_form=None)
+        return render_template("stay_form.html", form=form, errors=errors, pets=pets, rooms=rooms)
+
 
 
 @bp.route("/opphold/<int:stay_id>/datoer", methods=["POST"])
@@ -92,6 +97,37 @@ def edit_stay_dates(stay_id):
     else:
         flash("Datoene er oppdatert.", "success")
     return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_dates_form=None))
+
+
+
+@bp.route("/opphold/<int:stay_id>/rom", methods=["POST"])
+def edit_stay_room(stay_id):
+    stay = repo.get_stay(stay_id)
+    if stay is None:
+        abort(404)
+
+    new_room_id = request.form.get("room_id")
+    error = validate_room_change(request.form)
+    if not error:
+        try:
+            repo.edit_stay_room(
+                stay_id,
+                new_room_id,
+                stay["check_in"].isoformat(),
+                stay["check_out"].isoformat()
+            )
+        except repo.RoomUnavailable:
+            flash("Rommet er allerede booket eller delvis booket for datoene på dette oppholdet.", "error")
+        except repo.InvalidDate:
+            flash("Datoene for oppholdet er ugyldige.", "error")
+        except repo.NotFound:
+            flash("Oppholdet eller rommet ble ikke funnet i databasen. Prøv igjen.", "error")
+        else:
+            flash("Romnummer er oppdatert.", "success")
+    else:
+        flash(error, "error")
+    return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_room_form=None))
+
 
 
 @bp.route("/opphold/<int:stay_id>/slett", methods=["POST"])

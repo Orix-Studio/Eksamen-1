@@ -50,3 +50,19 @@ def validate_pet_change(form):
         errors["pet_id"] = "Ugyldig kjæledyr-ID."
 
     return data, errors
+
+
+
+def validate_room_change(form):
+    data = {
+        "room_id": form.get("room_id", "").strip(),
+    }
+    errors = ""
+    if not data["room_id"]:
+        errors = "Velg et rom"
+        return errors
+    elif not data["room_id"].isdigit():
+        errors = "Ugyldig rom-id"
+        return errors
+
+    return errors
