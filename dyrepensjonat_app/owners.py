@@ -22,7 +22,7 @@ def owner_detail(owner_id):
 
 
 
-@bp.route("/eier/<int:owner_id>/endre-pris", methods=["POST"])
+@bp.route("/eier/<int:owner_id>/endre-opplysninger", methods=["POST"])
 def edit_owner_info(owner_id):
     owner = repo.get_owner(owner_id)
     if owner is None:
