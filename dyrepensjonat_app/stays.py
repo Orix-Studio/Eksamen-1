@@ -55,7 +55,7 @@ def add_new_stay():
 
 
 
-@bp.route("/opphold/<int:stay_id>/datoer", methods=["POST"])
+@bp.route("/opphold/<int:stay_id>/endre-datoer", methods=["POST"])
 def edit_stay_dates(stay_id):
     stay = repo.get_stay(stay_id)
     if stay is None:
@@ -81,15 +81,15 @@ def edit_stay_dates(stay_id):
             flash("Rommet er allerede opptatt i denne perioden.", "error")
         else:
             flash("Datoene er oppdatert.", "success")
-    elif warning:
+    elif warning and not error:
         flash(warning, "warning")
     else:
         flash(error, "error")
-    return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_dates_form=None))
+    return redirect(url_for("stays.stay_detail", stay_id=stay_id))
 
 
 
-@bp.route("/opphold/<int:stay_id>/dyr", methods=["POST"])
+@bp.route("/opphold/<int:stay_id>/endre-dyr", methods=["POST"])
 def edit_stay_pet(stay_id):
     stay = repo.get_stay(stay_id)
     if stay is None:
@@ -119,7 +119,7 @@ def edit_stay_pet(stay_id):
 
 
 
-@bp.route("/opphold/<int:stay_id>/rom", methods=["POST"])
+@bp.route("/opphold/<int:stay_id>/endre-rom", methods=["POST"])
 def edit_stay_room(stay_id):
     stay = repo.get_stay(stay_id)
     if stay is None:
@@ -145,7 +145,7 @@ def edit_stay_room(stay_id):
             flash("Romnummer er oppdatert.", "success")
     else:
         flash(error, "error")
-    return redirect(url_for("stays.stay_detail", stay_id=stay_id, toggle_room_form=None))
+    return redirect(url_for("stays.stay_detail", stay_id=stay_id))
 
 
 
