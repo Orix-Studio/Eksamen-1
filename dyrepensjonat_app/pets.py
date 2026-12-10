@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, abort
+from flask import Blueprint, render_template, abort, request, flash, redirect, url_for
 import dyrepensjonat_repo as repo
+from .validation import validate_pet_info_change, validate_pet_owner_change
 
 bp = Blueprint("pets", __name__)
 
@@ -10,9 +11,72 @@ def pets_list():
     return render_template("pets.html", pets=pets)
 
 
+
 @bp.route("/dyr/<int:pet_id>")
 def pet_detail(pet_id):
     pet = repo.get_pet(pet_id)
+    stays = repo.get_pet_stays(pet_id)
+    owners = repo.get_all_owners()
     if pet is None:
         abort(404)
-    return render_template("pet.html", pet=pet)
+    return render_template("pet.html", pet=pet, stays=stays, owners=owners)
+
+
+
+@bp.route("/dyr/<int:pet_id>/endre-opplysninger", methods=["POST"])
+def edit_pet_info(pet_id):
+    pet = repo.get_pet(pet_id)
+    if pet is None:
+        abort(404)
+
+    error, warning = validate_pet_info_change(request.form, pet["pet_name"], pet["species"], pet["breed"])
+    name = request.form.get("pet_name")
+    species = request.form.get("pet_species")
+    breed = request.form.get("pet_breed")
+    if not error and not warning:
+        try:
+            repo.edit_pet_info(
+                pet_id,
+                name,
+                species,
+                breed
+            )
+        except repo.InvalidId:
+            flash("Pet ID is invalid", "error")
+        except repo.NotFound:
+            flash("Pet was not found in the database.", "error")
+        else:
+            flash("Dyreopplysninger er oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
+    else:
+        flash(error, "error")
+    return redirect(url_for("pets.pet_detail", pet_id=pet_id))
+
+
+
+@bp.route("/dyr/<int:pet_id>/endre-eier", methods=["POST"])
+def edit_pet_owner(pet_id):
+    pet = repo.get_pet(pet_id)
+    if pet is None:
+        abort(404)
+
+    error, warning = validate_pet_owner_change(request.form, pet["owner_id"])
+    owner_id = request.form.get("owner_id")
+    if not error and not warning:
+        try:
+            repo.edit_pet_owner(
+                pet_id,
+                owner_id
+            )
+        except repo.InvalidId:
+            flash("Pet ID or Owner ID is invalid", "error")
+        except repo.NotFound:
+            flash("Pet or Owner was not found in the database.", "error")
+        else:
+            flash("Eier oppdatert.", "success")
+    elif warning and not error:
+        flash(warning, "warning")
+    else:
+        flash(error, "error")
+    return redirect(url_for("pets.pet_detail", pet_id=pet_id))

@@ -1,6 +1,158 @@
 {% extends "base.html" %}
 {% block title%}{{ pet.pet_name }}{% endblock%}
-
 {% block content %}
-    <h1>{{ pet.pet_name }}</h1>
+
+<div class="stay-wrapper">
+    <div class="stay-container">
+        <div class="card-main">
+            <div class="card-i-container">
+                <img class="card-i" src="../static/assets/logo.svg" alt="">
+            </div>
+            <div class="main-info-flex more-gap flex-grow">
+                <div id="pet-id" class="card-label">#{{ pet.pet_id }}</div>
+                <div id="pet-name" class="card-value bigger value-mt-s">{{ pet.pet_name }}</div>
+                <div id="pet-details" class="card-subvalue value-mt">{{ pet.species }} / {{ pet.breed }}</div>
+                <form id="pet-form" class="inline-form" method="POST" action="{{ url_for('pets.edit_pet_info', pet_id=pet.pet_id) }}" hidden>
+                    <div class="grid-2-form">
+                        <input class="inline-input grid-span-2" placeholder="Oppgi navn" type="text" name="pet_name" id="pet_name" value="{{ pet.pet_name }}">
+                        <input class="inline-input" placeholder="Oppgi rase" type="text" name="pet_species" id="pet_species" value="{{ pet.species }}">
+                        <input class="inline-input" placeholder="Oppgi dyretype" type="text" name="pet_breed" id="pet_breed" value="{{ pet.breed }}">
+                    </div>
+                    <div class="change-button-flex down">
+                    <button class="change-button" type="button" onclick="togglePetForm('{{ pet.pet_id }}')">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                        </svg>
+                    </button>
+                    <button class="change-button" type="submit">
+                        <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                             height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                        </svg>
+                    </button>
+                    </div>
+                </form>
+            </div>
+            <div class="change-button-flex" id="pet-edit-button-flex">
+                <button class="change-button top" type="button" onclick="togglePetForm('{{ pet.pet_id }}')">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"
+                         color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.78181 16.3092L3 21L7.69086 20.2182C8.50544 20.0825 9.25725 19.6956 9.84119 19.1116L20.4198 8.53288C21.1934 7.75922 21.1934 6.5049 20.4197 5.73126L18.2687 3.58024C17.495 2.80658 16.2406 2.80659 15.4669 3.58027L4.88841 14.159C4.30447 14.7429 3.91757 15.4947 3.78181 16.3092Z"></path>
+                        <path d="M14 6L18 10"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+
+        <div class="card-secondary highlight down">
+            <div class="card-grow flex-split-top">
+                <div>
+                    <div class="card-subvalue lighter">Eier</div>
+                    <div id="owner-name" class="card-value value-mt">{{ pet.owner_name }}</div>
+                    <form id="owner-form" class="inline-form" method="POST" action="{{ url_for('pets.edit_pet_owner', pet_id=pet.pet_id) }}" hidden>
+                        <select class="inline-select orange" name="owner_id" id="owner_id">
+                        {% for o in owners %}
+                            <option value="{{ o.owner_id }}" {% if pet.owner_id|string == o.owner_id|string %}selected{% endif %}>{{ o.name }}</option>
+                        {% endfor %}
+                        </select>
+                        <button class="change-button orange" type="button" onclick="toggleOwnerForm()">
+                            <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                                 height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6L12 12M12 12L6 18M12 12L18 18M12 12L6 6"></path>
+                            </svg>
+                        </button>
+                        <button class="change-button orange" type="submit">
+                            <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                                 height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 13.2592L7.58583 15.9568C8.2525 16.6523 8.58583 17 9.00004 17C9.41425 17 9.74759 16.6523 10.4143 15.9568L19 7"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <button id="owner-edit-button" class="change-button orange" type="button" onclick="toggleOwnerForm()">
+                    <svg class="change-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%"
+                         height="100%" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19.9999 17L3.99994 17"></path>
+                        <path d="M17 14C17 14 19.9999 16.2095 19.9999 17C19.9999 17.7906 16.9999 20 16.9999 20"></path>
+                        <path d="M4.99994 7L19.9999 7"></path>
+                        <path d="M6.99992 4C6.99992 4 3.99995 6.20947 3.99994 7.00002C3.99993 7.79058 6.99994 10 6.99994 10"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="owner-email" class="card-grow">
+                <div class="card-subvalue lighter">E-post</div>
+                <div class="card-value value-mt">{{ pet.email }}</div>
+            </div>
+            <div id="owner-phone" class="card-grow">
+                <div class="card-subvalue lighter">Telefon</div>
+                <div class="card-value value-mt">{{ pet.phone }}</div>
+            </div>
+        </div>
+
+
+        <div class="card-secondary down">
+            {% if stays %}
+            <div class="card-subvalue lighter">Opphold for {{ pet.pet_name }}</div>
+            {% for s in stays %}
+            <div class="card-grow">
+                <div class="flex-split-center">
+                    <a href="{{ url_for('stays.stay_detail', stay_id=s.stay_id) }}" class="card-value">Opphold #{{ s.stay_id }}</a>
+                    <div class="card-subvalue value-mt-s lighter">Fra: {{ s.check_in }}</div>
+                </div>
+                <div class="flex-split-center">
+                    <a href="{{ url_for('rooms.room_detail', room_id=s.room_id) }}" class="card-subvalue value-mt lighter">{{ s.room_number }}</a>
+                    <div class="card-subvalue value-mt-s lighter">Til: {{ s.check_out }}</div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="card-subvalue lighter text-center">Ingen registrerte opphold.</div>
+            {% endif %}
+        </div>
+
+    </div>
+    <a class="go-back-link" href="{{ url_for('pets.pets_list') }}">< Gå til dyreoversikt</a>
+</div>
+
+
+<script>
+    
+    function togglePetForm() {
+        const elements = [
+            document.getElementById("pet-id"),
+            document.getElementById("pet-name"),
+            document.getElementById("pet-details"),
+            document.getElementById("pet-edit-button-flex"),
+            document.getElementById("pet-form")
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+    function toggleOwnerForm() {
+        const elements = [
+            document.getElementById("owner-name"),
+            document.getElementById("owner-email"),
+            document.getElementById("owner-phone"),
+            document.getElementById("owner-edit-button"),
+            document.getElementById("owner-form")
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
+
 {% endblock%}

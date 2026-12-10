@@ -172,3 +172,47 @@ def validate_owner_info_change(form, current_name, current_email, current_phone)
         warning = "Du endret ingen data."
 
     return error, warning
+
+
+
+def validate_pet_info_change(form, current_name, current_species, current_breed):
+    data = {
+        "pet_name": form.get("pet_name", "").strip(),
+        "pet_species": form.get("pet_species", "").strip(),
+        "pet_breed": form.get("pet_breed", "").strip(),
+    }
+    error, warning = "", ""
+    if not data["pet_name"] or not data["pet_species"] or not data["pet_breed"]:
+        error = "Et eller flere felter er tomme."
+    elif len(data["pet_name"]) > 80:
+        error = "Navn kan ikke overstige 80 tegn."
+    elif len(data["pet_species"]) > 40:
+        error = "Rasenavn kan ikke overstige 40 tegn."
+    elif len(data["pet_breed"]) > 80:
+        error = "Dyreartnavn kan ikke overstige 80 tegn."
+    elif data["pet_name"] == current_name and data["pet_species"] == current_species and data["pet_breed"] == current_breed:
+        warning = "Du endret ingen dyreopplysninger."
+
+    return error, warning
+
+
+
+def validate_pet_owner_change(form, current_owner_id):
+    data = {
+        "owner_id": form.get("owner_id", "").strip(),
+    }
+    error, warning = "", ""
+    if not data["owner_id"]:
+        error = "Finner ikke eier ID."
+    else:
+        try:
+            owner_id = int(data["owner_id"])
+            current_owner_id = int(current_owner_id)
+        except ValueError:
+            error = "Eier ID må være et gyldig tall."
+
+        else:
+            if owner_id == current_owner_id:
+                warning = "Samme eier ble valgt."
+
+    return error, warning

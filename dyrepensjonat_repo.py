@@ -13,6 +13,9 @@ class InvalidDate(Exception):
 class InvalidEmail(Exception):
     """Email is not valid."""
 
+class InvalidId(Exception):
+    """Id is not valid."""
+
 class NotFound(Exception):
     """Row could not be found with this ID."""
 
@@ -75,7 +78,7 @@ def validate_int(num):
     try:
         int_num = int(num)
     except ValueError:
-        raise ValueError(f'Input "{num}" is not an integer.')
+        raise InvalidId(f'Input "{num}" is not an integer.')
     return int_num
 
 
@@ -399,6 +402,29 @@ def get_pet(pet_id):
 
 
 
+def get_pet_stays(pet_id):
+    """Return every registered stay for a pet with additional information."""
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""
+            SELECT 
+            s.stay_id, s.check_in, s.check_out, r.room_id, r.room_number
+            FROM stays s
+            JOIN rooms r ON s.room_id = r.room_id
+            WHERE pet_id = %s
+        """, (pet_id,))
+        return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
 def get_all_rooms():
     """Return every registered room with additional information."""
     conn = get_connection()
@@ -714,45 +740,6 @@ def edit_stay_dates(stay_id, pet_id, room_id, check_in, check_out):
 
 
 
-def edit_owner_info(owner_id, name, email, phone):
-    """Edit owner info."""
-    if not name or not email or not phone or not email:
-        raise ValueError("Owner info was not parsed with the owner change.")
-    elif not owner_id:
-        raise ValueError("Owner id was not parsed with the owner change.")
-
-    owner_id = validate_int(owner_id)
-    _owner_exists(owner_id)
-    email = email.strip().lower()
-    validate_email(email)
-    phone = phone.strip()
-
-    conn = get_connection()
-    cursor = None
-
-    try:
-        cursor = conn.cursor()
-        cursor.execute("""
-            UPDATE owners
-            SET name = %s, email = %s, phone = %s
-            WHERE owner_id = %s
-        """, (name, email, phone, owner_id))
-
-        conn.commit()
-
-    except mysql.connector.Error as err:
-        conn.rollback()
-        if err.errno == 1062:
-            raise DuplicateContactInfo("Email or phone number is already in use.") from err
-        raise
-
-    finally:
-        if cursor is not None:
-            cursor.close()
-        conn.close()
-
-
-
 def delete_stay(stay_id):
     """Delete stay from the database with input validation and error handling."""
     if not stay_id:
@@ -870,6 +857,116 @@ def edit_room_price(room_id, daily_rate):
                 SET daily_rate = %s
                 WHERE room_id = %s
             """, (daily_rate, room_id))
+
+        conn.commit()
+
+    except mysql.connector.Error:
+        conn.rollback()
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_owner_info(owner_id, name, email, phone):
+    """Edit owner info."""
+    if not name or not email or not phone or not email:
+        raise ValueError("Owner info was not parsed with the owner change.")
+    elif not owner_id:
+        raise ValueError("Owner id was not parsed with the owner change.")
+
+    owner_id = validate_int(owner_id)
+    _owner_exists(owner_id)
+    email = email.strip().lower()
+    validate_email(email)
+    phone = phone.strip()
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE owners
+            SET name = %s, email = %s, phone = %s
+            WHERE owner_id = %s
+        """, (name, email, phone, owner_id))
+
+        conn.commit()
+
+    except mysql.connector.Error as err:
+        conn.rollback()
+        if err.errno == 1062:
+            raise DuplicateContactInfo("Email or phone number is already in use.") from err
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_pet_info(pet_id, name, species, breed):
+    """Edit pet info."""
+    if not name or not species or not breed:
+        raise ValueError("Pet info was not parsed with the pet change.")
+    elif not pet_id:
+        raise ValueError("Pet id was not parsed with the pet change.")
+
+    pet_id = validate_int(pet_id)
+    _pet_exists(pet_id)
+    name = name.strip()
+    species = species.strip().capitalize()
+    breed = breed.strip().capitalize()
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE pets
+            SET name = %s, species = %s, breed = %s
+            WHERE pet_id = %s
+        """, (name, species, breed, pet_id))
+
+        conn.commit()
+
+    except mysql.connector.Error:
+        conn.rollback()
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        conn.close()
+
+
+
+def edit_pet_owner(pet_id, owner_id):
+    """Edit pet owner."""
+    if not pet_id or not owner_id:
+        raise ValueError("Pet id or Owner id was not parsed with the pet change.")
+
+    pet_id = validate_int(pet_id)
+    _pet_exists(pet_id)
+    owner_id = validate_int(owner_id)
+    _owner_exists(owner_id)
+
+    conn = get_connection()
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE pets
+            SET owner_id = %s
+            WHERE pet_id = %s
+        """, (owner_id, pet_id))
 
         conn.commit()
 

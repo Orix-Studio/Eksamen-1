@@ -85,6 +85,19 @@ button {
     display: none !important;
 }
 
+.flex-split-top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 5px;
+}
+.flex-split-center {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
 .nav {
     width: 100%;
     max-width: 100%;
@@ -313,6 +326,10 @@ button {
     color: inherit;
     text-decoration: none;
 }
+.card-grow a {
+    color: inherit;
+    text-decoration: none;
+}
 .card-grow.flex-split-bottom {
     display: flex;
     align-items: end;
@@ -521,7 +538,7 @@ button {
 .inline-select {
     cursor: pointer;
 }
-.inline-input.orange {
+.inline-input.orange, .inline-select.orange {
     border: 1px solid #ff8b23;
 }
 .inline-input::placeholder {
