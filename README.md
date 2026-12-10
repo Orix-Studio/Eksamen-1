@@ -1,3 +1,8 @@
+# GITHUB REPO #
+https://github.com/Orix-Studio/Eksamen-1
+
+
+
 ### OPPGAVE 1 ###
 
 ## Hensiktsmessige endringer i SQL-datatyper ##
