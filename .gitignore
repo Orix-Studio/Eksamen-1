@@ -5,4 +5,7 @@ __pycache__/
 .vscode/
 *.log
 
+.DS_Store
+**/.DS_Store
+
 database.sql
