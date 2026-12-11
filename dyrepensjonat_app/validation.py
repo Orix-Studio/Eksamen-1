@@ -301,3 +301,29 @@ def validate_new_owner(form):
         error = "Telefonnummer kan ikke overstige 20 tegn."
 
     return error
+
+
+
+def validate_new_pet(form):
+    data = {
+        "owner_id": form.get("owner_id", "").strip(),
+        "name": form.get("name", "").strip(),
+        "species": form.get("species", "").strip(),
+        "breed": form.get("breed", "").strip(),
+    }
+    error = ""
+    if not data["name"] or not data["species"] or not data["breed"] or not data["owner_id"]:
+        error = "Et eller flere felter er tomme."
+    elif len(data["name"]) > 80:
+        error = "Navn kan ikke overstige 80 tegn."
+    elif len(data["species"]) > 40:
+        error = "Rase kan ikke overstige 40 tegn."
+    elif len(data["breed"]) > 80:
+        error = "Dyreart kan ikke overstige 80 tegn."
+    else:
+        try:
+            int(data["owner_id"])
+        except ValueError:
+            error = "Eier ID er ugyldige."
+
+    return error

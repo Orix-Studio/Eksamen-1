@@ -2,8 +2,43 @@
 {% block title %}Alle dyr{% endblock %}
 {% block content %}
 
-<h4>Alle dyr</h4>
+<div class="flex-split-center">
+    <h4>Alle dyr</h4>
+    <button id="form-toggle-button" class="button" onclick="toggleCreateForm()" {% if form %}hidden{% endif %}>Opprett dyr</button>
+</div>
 <div class="list-grid">
+    <form id="form-toggle" class="list-card static" method="post" action="{{ url_for('pets.create_new_pet') }}" {% if not form %}hidden{% endif%}>
+        <div class="form-card-list more-gap">
+            <div class="form-field-wrapper medium-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="name">Navn</label>
+                    <input class="inline-input mt" id="name" name="name" type="text" placeholder="" value="{% if form %}{{ form.get('name', '') }}{% endif %}">
+                </div>
+            </div>
+            <div class="form-field-wrapper medium-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="species">Rase</label>
+                    <input class="inline-input mt" id="species" name="species" type="text" placeholder="" value="{% if form %}{{ form.get('species', '') }}{% endif %}">
+                </div>
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="breed">Dyreart</label>
+                    <input class="inline-input mt" id="breed" name="breed" type="text" placeholder="" value="{% if form %}{{ form.get('breed', '') }}{% endif %}">
+                </div>
+            </div>
+            <div class="form-field-wrapper medium-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="name">Velg eier</label>
+                    <select class="inline-select mt" id="owner_id" name="owner_id">
+                        <option value="" disabled selected>Velg...</option>
+                        {% for o in owners %}
+                        <option value="{{ o.owner_id }}" {% if form and form.get('owner_id', '')|string == o.owner_id|string %}selected{% endif %}>{{ o.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button class="button medium">Lagre dyr</button>
+    </form>
     {% for p in pets %}
         <a href="{{ url_for('pets.pet_detail', pet_id=p.pet_id) }}" class="list-card">
             <div class="card-main">
@@ -35,5 +70,21 @@
             <div class="empty-list-container">Ingen dyr er registrert.</div>
     {% endfor %}
 </div>
+
+
+<script>
+
+    function toggleCreateForm() {
+        const elements = [
+            document.getElementById("form-toggle"),
+            document.getElementById("form-toggle-button")
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
 
 {% endblock %}
