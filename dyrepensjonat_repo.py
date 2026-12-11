@@ -51,7 +51,6 @@ def validate_email(email):
     """Validate email format with different sets of rules."""
     if not email:
         raise InvalidEmail("Email cannot be empty.")
-
     if email.count("@") != 1:
         raise InvalidEmail("Email must contain exactly one '@'.")
 
@@ -59,16 +58,14 @@ def validate_email(email):
 
     if not local:
         raise InvalidEmail("Email cannot start with '@'.")
-
     if not domain:
         raise InvalidEmail("Email must contain a domain.")
-
     if "." not in domain:
         raise InvalidEmail("Email domain must contain a '.'.")
-
+    if local.startswith(".") or local.endswith("."):
+        raise InvalidEmail("Email username cannot start or end with '.'.")
     if domain.startswith(".") or domain.endswith("."):
         raise InvalidEmail("Email domain cannot start or end with '.'.")
-
     if ".." in domain:
         raise InvalidEmail("Email domain cannot contain consecutive dots.")
 
