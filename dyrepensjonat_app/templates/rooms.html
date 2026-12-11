@@ -2,8 +2,32 @@
 {% block title %}Romoversikt{% endblock %}
 {% block content %}
 
-<h4>Alle rom</h4>
+<div class="flex-split-center">
+    <h4>Alle rom</h4>
+    <button id="form-toggle-button" class="button" onclick="toggleCreateForm()" {% if form %}hidden{% endif %}>Opprett rom</button>
+</div>
 <div class="list-grid">
+    <form id="form-toggle" class="list-card static" method="post" action="{{ url_for('rooms.create_new_room') }}" {% if not form %}hidden{% endif%}>
+        <div class="form-card-list">
+            <div class="form-field-wrapper less-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="room_number">Rom nr.</label>
+                    <input class="inline-input mt" id="room_number" name="room_number" type="text" placeholder="" value="{% if form %}{{ form.get('room_number', '') }}{% endif %}">
+                </div>
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="room_type">Romtype</label>
+                    <input class="inline-input mt" id="room_type" name="room_type" type="text" placeholder="" value="{% if form %}{{ form.get('room_type', '') }}{% endif %}">
+                </div>
+            </div>
+            <div class="form-field-wrapper less-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="daily_rate">Dagspris</label>
+                    <input class="inline-input mt" id="daily_rate" name="daily_rate" type="number" step="0.01" placeholder="" value="{% if form %}{{ form.get('daily_rate', '') }}{% endif %}">
+                </div>
+            </div>
+        </div>
+        <button class="button medium">Lagre rom</button>
+    </form>
     {% for r in rooms %}
         <a href="{{ url_for('rooms.room_detail', room_id=r.room_id) }}" class="list-card">
             <div class="card-secondary">
@@ -28,5 +52,21 @@
             <div class="empty-list-container">Ingen rom er registrert.</div>
     {% endfor %}
 </div>
+
+
+<script>
+
+    function toggleCreateForm() {
+        const elements = [
+            document.getElementById("form-toggle"),
+            document.getElementById("form-toggle-button")
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
 
 {% endblock %}

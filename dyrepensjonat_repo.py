@@ -605,8 +605,10 @@ def add_new_room(room_number, room_type, daily_rate):
         conn.commit()
         return cursor.lastrowid
 
-    except mysql.connector.Error:
+    except mysql.connector.Error as err:
         conn.rollback()
+        if err.errno == 1062:
+            raise DuplicateRoomInfo("Room number is already in use.") from err
         raise
 
     finally:

@@ -226,3 +226,29 @@ def validate_pet_owner_change(form, current_owner_id):
                 warning = "Samme eier ble valgt."
 
     return error, warning
+
+
+
+def validate_new_room(form):
+    data = {
+        "room_number": form.get("room_number", "").strip(),
+        "room_type": form.get("room_type", "").strip(),
+        "daily_rate": form.get("daily_rate", "").strip(),
+    }
+    error = ""
+    if not data["room_number"] or not data["room_type"] or not data["daily_rate"]:
+        error = "Et eller flere felter er tomme."
+    elif len(data["room_number"]) > 10:
+        error = "Romnummer kan ikke overstige 10 tegn."
+    elif len(data["room_type"]) > 40:
+        error = "Romnummer kan ikke overstige 40 tegn."
+    else:
+        try:
+            daily_rate = float(data["daily_rate"])
+        except ValueError:
+            error = "Prisen oppgitt er ugyldig."
+
+        if daily_rate <= 0:
+            error = "Dagsprisen kan ikke være 0 eller mindre."
+
+    return error
