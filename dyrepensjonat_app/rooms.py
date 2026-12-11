@@ -41,13 +41,8 @@ def create_new_room():
     except repo.DuplicateRoomInfo:
         flash("Dette romnummeret er allerede i bruk.", "error")
         rooms = repo.get_all_rooms()
-
         return render_template(
-            "rooms.html",
-            rooms=rooms,
-            form=request.form
-        )
-
+            "rooms.html", rooms=rooms, form=request.form)
     flash("Rommet ble opprettet.", "success")
     return redirect(url_for("rooms.rooms_list"))
 

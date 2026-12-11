@@ -252,3 +252,32 @@ def validate_new_room(form):
             error = "Dagsprisen kan ikke være 0 eller mindre."
 
     return error
+
+
+
+def validate_new_stay(form):
+    data = {
+        "pet_id": form.get("pet_id", "").strip(),
+        "room_id": form.get("room_id", "").strip(),
+        "check_in": form.get("check_in", "").strip(),
+        "check_out": form.get("check_out", "").strip(),
+    }
+    error = ""
+    if not data["pet_id"] or not data["room_id"] or not data["check_in"] or not data["check_out"]:
+        error = "Et eller flere felter er tomme."
+    else:
+        try:
+            int(data["pet_id"])
+            int(data["room_id"])
+        except ValueError:
+            error = "Kjæledyr ID eller Rom ID er ugyldige."
+
+        try:
+            check_in = datetime.strptime(data["check_in"], "%Y-%m-%d").date()
+            check_out = datetime.strptime(data["check_out"], "%Y-%m-%d").date()
+            if check_in >= check_out:
+                error = "Utsjekksdato må være etter innsjekksdato."
+        except ValueError:
+            error = "Én eller begge datoer er ugyldige."
+
+    return error

@@ -2,8 +2,49 @@
 {% block title %}Alle opphold{% endblock %}
 {% block content %}
 
-<h4>Alle dyreopphold</h4>
+<div class="flex-split-center">
+    <h4>Alle dyreopphold</h4>
+    <button id="form-toggle-button" class="button" onclick="toggleCreateForm()" {% if form %}hidden{% endif %}>Opprett opphold</button>
+</div>
 <div class="list-grid">
+    <form id="form-toggle" class="list-card static" method="post" action="{{ url_for('stays.create_new_stay') }}" {% if not form %}hidden{% endif%}>
+        <div class="form-card-list more-gap">
+            <div class="form-field-wrapper less-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="pet_id">Velg kjæledyr</label>
+                    <select class="inline-select mt" id="pet_id" name="pet_id">
+                        <option value="" disabled selected>Velg...</option>
+                        {% for p in pets %}
+                            <option value="{{ p.pet_id }}" {% if form and form.get('pet_id', '')|string == p.pet_id|string %}selected{% endif %}>{{ p.pet_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-field-wrapper less-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="room_id">Velg rom</label>
+                    <select class="inline-select mt" id="room_id" name="room_id">
+                        <option value="" disabled selected>Velg...</option>
+                        {% for r in rooms %}
+                            <option value="{{ r.room_id }}" {% if form and form.get('room_id', '')|string == r.room_id|string %}selected{% endif %}>{{ r.room_number }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-field-wrapper medium-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="check_in">Innsjekksdato</label>
+                    <input class="inline-input mt" id="check_in" name="check_in" type="text" placeholder="YYYY-DD-MM" value="{% if form %}{{ form.get('check_in', '') }}{% endif %}">
+                </div>
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="check_out">Utsjekksdato</label>
+                    <input class="inline-input mt" id="check_out" name="check_out" type="text" placeholder="YYYY-DD-MM" value="{% if form %}{{ form.get('check_out', '') }}{% endif %}">
+                </div>
+            </div>
+
+        </div>
+        <button class="button medium">Lagre oppphold</button>
+    </form>
     {% for s in stays %}
         <a href="{{ url_for('stays.stay_detail', stay_id=s.stay_id) }}" class="list-card">
             <div class="card-main">
@@ -59,5 +100,21 @@
             <div class="empty-list-container">Ingen dyreopphold er satt opp.</div>
     {% endfor %}
 </div>
+
+
+<script>
+
+    function toggleCreateForm() {
+        const elements = [
+            document.getElementById("form-toggle"),
+            document.getElementById("form-toggle-button")
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
 
 {% endblock %}

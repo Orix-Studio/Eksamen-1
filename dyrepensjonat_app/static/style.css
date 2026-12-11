@@ -435,6 +435,9 @@ button {
 .form-field-wrapper.less-gap {
     gap: 16px;
 }
+.form-field-wrapper.medium-gap {
+    gap: 20px;
+}
 .form-field-container {
     flex: 1 0 0;
     display: flex;
@@ -446,6 +449,9 @@ button {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+}
+.form-card-list {
+    gap: 24px;
 }
 .form-error {
     font-size: 16px;
@@ -567,6 +573,6 @@ button {
 .inline-input::placeholder {
     color: #777;
 }
-.inline-input.mt {
+.inline-input.mt, .inline-select.mt {
     margin-top: 4px;
 }
