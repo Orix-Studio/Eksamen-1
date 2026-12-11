@@ -1,3 +1,5 @@
+# EKSAMEN VIDEO #
+https://gokstadakademietas-my.sharepoint.com/:v:/g/personal/noa_hol535_gokstadakademiet_no/IQC5eJ-NPRvESKMOIFV0kz4vAb8OEWEILmCE0Tfj17DD-gg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=DOWEs0
 # GITHUB REPO #
 https://github.com/Orix-Studio/Eksamen-1
 
