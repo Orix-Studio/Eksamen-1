@@ -61,3 +61,66 @@ PÅ STAYS har jeg brukt SELECT ...fields... FROM stays med JOIN rooms, pets og o
 
 ## OPPRETTE BRUKER MED PRIVILEGES ##
 Til slutt i filen oppretter jeg en bruker med rettigheter for alle tabeller i databasen DYREPENSJONAT. Credentialsene til denne brukeren legger jeg inn i .env slik at jeg kan hente credentialsene for bruker, database, ip, port osv. inn til DB-configen senere.
+
+
+
+
+
+### OPPGAVE 2 ###
+
+## Organisering av filer ##
+Jeg har valgt å lagre alle filer ifbm. web-applikasjonen inne i mappen dyrepensjonat_app (HTML, CSS, App-funksjoner, App-config og mediefiler)
+- / Alle funksjoner (python)
+- static/ CSS & Mediefiler
+- templates/ Alle HTML-filer
+I hovedmappen har jeg filer for database-konfigurering og database-spørringer (.env, db.py, dyrepensjonat_repo.py) og andre generelle filer (.gitignore, requirements.txt, README.md), og filen for å kjøre Web-appen (run.py).
+
+
+## Funksjoner i appen (oppgavekrav) ##
+- Oversiktsside over alle dyreopphold (/alle-opphold)
+- Legge til en nytt opphold via skjema
+- Redigering av et opphold (dyr, rom og datoer)
+- Sletting av opphold
+- Brukervennlig error-håndtering på alle funksjoner
+
+
+## Funksjoner i appen (valgfritt tillegg) ##
+- INNLOGGINGSSKJERM til appen (/)
+- OVERSIKTSSIDE per Opphold, Rom, Eier og Dyr
+- ENDRE DATA på alle Opphold, Rom, Eier og Dyr
+- IN-PAGE ENDRINGER av data med flere individuelle skjemaer per side
+- OPPRETTING av Rom, Eiere og Dyr med skjema
+- BRUKERVENNELIG DESIGN (UI/UX)
+
+
+## Generell endring- og error-handlingsforløp ##
+1. Skjema sendes inn med endring (f.eks. /alle-opphold/ny)
+2. Data fra skjema hentes til Python-funksjon (f.eks. stays.py)
+3. Data valideres med en tilpasset valideringsfunksjon (f.eks. validation.py) -> IF_ERROR: Da stoppes videre funksjoner og en forståelig error-melding sendes tilbake til brukeren med flash(), og brukeren får prøve på nytt.
+4. Data sendes inn i en SQL-funksjon fra repo (f.eks. dyrepensjonat_repo.py) -> IF_SQL_ERROR: Da plukkes erroren opp i Python med class Error(Exception) for å identifisere type error, og feilmeldingen vises med flash() til brukeren.
+5. Hvis det ikke er noen error på input, vil endringen utføres og brukeren vil få beskjed med flash("msg", "success").
+
+
+## Rettigheter og tilgang til database ##
+Jeg har opprettet en bruker i databasen med tilgangene: SELECT, UPDATE, INSERT & DELETE på alle tabeller i databasen (Se database.sql).
+
+
+## Github ##
+Public Github Repo er satt opp og commits er lagret underveis.
+https://github.com/Orix-Studio/Eksamen-1
+
+## .gitignore ##
+I denne filen har jeg lagt inn følgende filer, ettersom de inneholder sensitiv data som credentials for databasebruker med omfattende rettigheter:
+.env
+database.sql
+
+## requirements.txt ##
+Her ligger alle pakkene som er benyttet i prosjektet, og som trengs for at prosjektet skal kjøre normalt:
+- mysql-connector-python
+- python-dotenv
+- flask
+- pytest
+
+## pytest.ini ##
+Denne filen hjelper pytest med å vite hvor i mappestrukturen den skal kjøre pytest fra.
+NB: Jeg har ikke satt opp noen tests for dette prosjektet, ettersom jeg har prioritert andre funksjoner og det ikke var et krav.
