@@ -124,3 +124,12 @@ Her ligger alle pakkene som er benyttet i prosjektet, og som trengs for at prosj
 ## pytest.ini ##
 Denne filen hjelper pytest med å vite hvor i mappestrukturen den skal kjøre pytest fra.
 NB: Jeg har ikke satt opp noen tests for dette prosjektet, ettersom jeg har prioritert andre funksjoner og det ikke var et krav.
+
+
+
+### BRUK AV KI ###
+Jeg har kun benyttet KI til å forstå lange, omfattende errorer underveis i koden.
+Jeg har ikke brukt KI til å lage funksjoner eller skrive kode.
+
+Utførelse av Python- og SQL-funksjoner har jeg brukt tidligere oppgaver og studiemateriale for å løse.
+HTML og CSS har jeg flere års erfaring med, og kan veldig godt.
