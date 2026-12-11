@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, abort, request, flash, redirect, url_for
 import dyrepensjonat_repo as repo
-from .validation import validate_owner_info_change
+from .validation import validate_owner_info_change, validate_new_owner
 
 bp = Blueprint("owners", __name__)
 
@@ -19,6 +19,35 @@ def owner_detail(owner_id):
     if owner is None:
         abort(404)
     return render_template("owner.html", owner=owner, pets=owner_pets)
+
+
+
+@bp.route("/alle-eiere/ny", methods=["POST"])
+def create_new_owner():
+    owners = repo.get_all_owners()
+
+    name = request.form.get("name")
+    email = request.form.get("email")
+    phone = request.form.get("phone")
+
+    error = validate_new_owner(request.form)
+    if error:
+        flash(error, "error")
+        return render_template("owners.html", owners=owners, form=request.form)
+    try:
+        repo.add_new_owner(
+            name,
+            phone,
+            email
+        )
+    except repo.DuplicateContactInfo:
+        flash("E-post eller telefonnummer er allerede i bruk.", "error")
+        return render_template("owners.html", owners=owners, form=request.form)
+    except repo.InvalidEmail:
+        flash("Ugyldig e-post.", "error")
+        return render_template("owners.html", owners=owners, form=request.form)
+    flash("Eier ble opprettet.", "success")
+    return redirect(url_for("owners.owners_list"))
 
 
 

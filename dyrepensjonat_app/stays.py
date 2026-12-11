@@ -26,7 +26,7 @@ def stay_detail(stay_id):
 
 
 
-@bp.route("/opphold/nytt", methods=["POST"])
+@bp.route("/alle-opphold/ny", methods=["POST"])
 def create_new_stay():
     stays = repo.get_all_stays()
     pets = repo.get_all_pets()
@@ -40,9 +40,6 @@ def create_new_stay():
     error = validate_new_stay(request.form)
     if error:
         flash(error, "error")
-        stays = repo.get_all_stays()
-        pets = repo.get_all_pets()
-        rooms = repo.get_all_rooms()
         return render_template("stays.html", stays=stays, pets=pets, rooms=rooms, form=request.form)
     try:
         repo.add_new_stay(

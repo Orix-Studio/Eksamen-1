@@ -2,8 +2,32 @@
 {% block title %}Alle eiere{% endblock %}
 {% block content %}
 
-<h4>Alle eiere</h4>
+<div class="flex-split-center">
+    <h4>Alle eiere</h4>
+    <button id="form-toggle-button" class="button" onclick="toggleCreateForm()" {% if form %}hidden{% endif %}>Opprett eier</button>
+</div>
 <div class="list-grid">
+    <form id="form-toggle" class="list-card static" method="post" action="{{ url_for('owners.create_new_owner') }}" {% if not form %}hidden{% endif%}>
+        <div class="form-card-list more-gap">
+            <div class="form-field-wrapper medium-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="name">Navn</label>
+                    <input class="inline-input mt" id="name" name="name" type="text" placeholder="" value="{% if form %}{{ form.get('name', '') }}{% endif %}">
+                </div>
+            </div>
+            <div class="form-field-wrapper medium-gap">
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="email">E-post</label>
+                    <input class="inline-input mt" id="email" name="email" type="text" placeholder="" value="{% if form %}{{ form.get('email', '') }}{% endif %}">
+                </div>
+                <div class="form-field-container">
+                    <label class="card-subvalue value-mt lighter" for="phone">Telefon</label>
+                    <input class="inline-input mt" id="phone" name="phone" type="text" placeholder="" value="{% if form %}{{ form.get('phone', '') }}{% endif %}">
+                </div>
+            </div>
+        </div>
+        <button class="button medium">Lagre eier</button>
+    </form>
     {% for o in owners %}
         <a href="{{ url_for('owners.owner_detail', owner_id=o.owner_id) }}" class="list-card">
             <div class="card-main">
@@ -30,5 +54,21 @@
             <div class="empty-list-container">Ingen eiere er registrert.</div>
     {% endfor %}
 </div>
+
+
+<script>
+
+    function toggleCreateForm() {
+        const elements = [
+            document.getElementById("form-toggle"),
+            document.getElementById("form-toggle-button")
+        ];
+
+        elements.forEach(element => {
+            element.hidden = !element.hidden;
+        });
+    }
+
+</script>
 
 {% endblock %}

@@ -21,8 +21,10 @@ def room_detail(room_id):
 
 
 
-@bp.route("/rom/ny", methods=["POST"])
+@bp.route("/alle-rom/ny", methods=["POST"])
 def create_new_room():
+    rooms = repo.get_all_rooms()
+
     room_number = request.form.get("room_number")
     room_type = request.form.get("room_type")
     daily_rate = request.form.get("daily_rate")
@@ -30,7 +32,6 @@ def create_new_room():
     error = validate_new_room(request.form)
     if error:
         flash(error, "error")
-        rooms = repo.get_all_rooms()
         return render_template("rooms.html", rooms=rooms, form=request.form)
     try:
         repo.add_new_room(
@@ -40,9 +41,7 @@ def create_new_room():
         )
     except repo.DuplicateRoomInfo:
         flash("Dette romnummeret er allerede i bruk.", "error")
-        rooms = repo.get_all_rooms()
-        return render_template(
-            "rooms.html", rooms=rooms, form=request.form)
+        return render_template("rooms.html", rooms=rooms, form=request.form)
     flash("Rommet ble opprettet.", "success")
     return redirect(url_for("rooms.rooms_list"))
 

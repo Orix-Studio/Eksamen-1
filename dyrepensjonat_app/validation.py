@@ -281,3 +281,23 @@ def validate_new_stay(form):
             error = "Én eller begge datoer er ugyldige."
 
     return error
+
+
+
+def validate_new_owner(form):
+    data = {
+        "name": form.get("name", "").strip(),
+        "email": form.get("email", "").strip(),
+        "phone": form.get("phone", "").strip(),
+    }
+    error = ""
+    if not data["name"] or not data["email"] or not data["phone"]:
+        error = "Et eller flere felter er tomme."
+    elif len(data["name"]) > 100:
+        error = "Navn kan ikke overstige 100 tegn."
+    elif len(data["email"]) > 120:
+        error = "E-post kan ikke overstige 120 tegn."
+    elif len(data["phone"]) > 20:
+        error = "Telefonnummer kan ikke overstige 20 tegn."
+
+    return error
